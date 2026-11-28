@@ -234,5 +234,5 @@ microseconds (on my laptop). The human may not tell the difference, but we
 obtained some 50x speedup thanks to the fact that we do not generate our discs
 anew for every letter we code. Also the lookup in a dictionary (sometimes called
 a hash map in other programming languages) is probably faster than a lookup in a
-vector/string (although this is might be true only for large
+vector/string (although this is likely true only for large
 dictionaries/vectors).
