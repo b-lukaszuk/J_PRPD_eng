@@ -135,7 +135,7 @@ frequency distribution of the letters (no single, clearly dominant letter).
 To this end we will mostly use the code from @sec:shift_solution so go there if
 you need detailed explanations.
 
-First, lets read the text in and encode it.
+First, let's read the text in and encode it.
 
 ```jl
 s = """
