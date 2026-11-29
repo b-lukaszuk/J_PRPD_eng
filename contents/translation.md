@@ -198,7 +198,7 @@ empty strings using `fill` function. We will assign the appropriate amino acids
 to `aas` based on the `aaInd` (`aaInd` - amino acid index) which we increase
 with every iteration (`aaInd += 1`). In `for` loop we iterate over each
 consecutive index with which a triple begins (`1:3:len` will return numbers as
-`[1, 4, 7, 10, 13, ...]`). Every consecutive `codon` (3 nucleotic bases) is
+`[1, 4, 7, 10, 13, ...]`). Every consecutive `codon` (3 nucleotide bases) is
 obtained from `mRNASeq` using indexing by adding `+2` to the index that starts a
 triple (e.g. for i = 1, the three bases are at positions 1:3, for i = 4, those
 are 4:6, etc.). The `codon` is used to obtain the corresponding amino acid
@@ -222,7 +222,7 @@ sco(s)
 ```
 
 Congratulations! You have successfully synthesized pre-pro-insulin, a product
-transformed into a hormon that saved many a live. It could be only a matter of
+transformed into a hormone that saved many a live. It could be only a matter of
 time before you achieve something greater still.
 
 The above (`translate`) is not the only possible solution. For instance, if you
@@ -255,7 +255,7 @@ range composed of `Int`s separated by one unit, so by 1, like in `4:6` (`[4, 5,
 6]` after the expansion) mentioned above. Next, we map over those ranges and use
 each one of them (`r`) to get (`->`) a respective codon (`mRnaSeq[r]`). Then, we
 map over the `codons` to get respective amino acids (`getAA`). Finally, we move
-from left to right through the amiono acids (`aas`) vector and take its elements
+from left to right through the amino acids (`aas`) vector and take its elements
 (`aa`) as long as they are not equal `"Stop"`. As the last step, we collapse the
 result with `join` to get one big string.
 
