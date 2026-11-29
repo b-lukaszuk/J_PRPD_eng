@@ -302,7 +302,7 @@ Apparently, we did just fine.
 The solution works, but may be considered inelegant and hard to follow (long
 functions, mostly [imperative programming
 style](https://en.wikipedia.org/wiki/Imperative_programming)). To make it better
-we could combine it (`getMolMassSimple` and `getMolMass`) into a single
+we could try to combine it (`getMolMassSimple` and `getMolMass`) into a single
 function while trimming code duplication (like we did in
 @sec:cheque_solution). However, for a change, we will tackle the problem
 differently, i.e. by solving the task with what we learned about regexes in
