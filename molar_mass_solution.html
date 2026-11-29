@@ -305,7 +305,7 @@ end</code></pre>
 <pre class="language-julia"><code>map(isSameMass, getMolMass.(formulas), masses)</code></pre>
 <pre class="output"><code>Bool[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]</code></pre>
 <p>Apparently, we did just fine.</p>
-<p>The solution works, but may be considered inelegant and hard to follow (long functions, mostly <a href="https://en.wikipedia.org/wiki/Imperative_programming">imperative programming style</a>). To make it better we could combine it (<code>getMolMassSimple</code> and <code>getMolMass</code>) into a single function like we did in Section <a href="./cheque_solution.html#sec:cheque_solution">25.2</a>. However, for a change, we will tackle the problem differently, i.e. by solving the task with what we learned about regexes in Section <a href="./regex.html#sec:regex">27</a>.</p>
+<p>The solution works, but may be considered inelegant and hard to follow (long functions, mostly <a href="https://en.wikipedia.org/wiki/Imperative_programming">imperative programming style</a>). To make it better we could try to combine it (<code>getMolMassSimple</code> and <code>getMolMass</code>) into a single function while trimming code duplication (like we did in Section <a href="./cheque_solution.html#sec:cheque_solution">25.2</a>). However, for a change, we will tackle the problem differently, i.e. by solving the task with what we learned about regexes in Section <a href="./regex.html#sec:regex">27</a>.</p>
 <p>Again, we’ll start with simple formulas, but first some helper functions.</p>
 <pre class="language-julia"><code>function getPatternsInTxt(pattern::Regex, txt::Str)::Vec{Str}
     return [regMatch.match for regMatch in eachmatch(pattern, txt)]

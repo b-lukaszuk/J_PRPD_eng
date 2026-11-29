@@ -212,7 +212,7 @@ canvas = fill(getBgColor(:gray), 30, 60)</code></pre>
 </blockquote>
 <p>Next, we want a way to properly display canvas (<code>printCanvas</code>) and to clear it (<code>clearCanvas!</code>). This last method will allow us to erase an incorrect drawing and try again and again if we need to.</p>
 <pre><code>function printCanvas(cvs::Matrix{Str}=canvas)::Nothing
-    nRows, _ = size(cvs)
+    nRows::Int, _ = size(cvs)
     for r in 1:nRows
         println(cvs[r, :] |&gt; join)
     end
@@ -257,8 +257,8 @@ function getRectangle(width::Int, height::Int, topLeftCorner::Pos)::Vec{Pos}
 end</code></pre>
 <p>So far so good. Time to find a way to add the points that build our shape to the canvas (notice, that we only add the points that are inside of our canvas).</p>
 <pre><code>function isWithinCanvas(point::Pos, cvs::Matrix{Str}=canvas)::Bool
-    nRows, nCols = size(cvs)
-    row, col = point
+    nRows::Int, nCols::Int = size(cvs)
+    row::Int, col::Int = point
     return (0 &lt; row &lt;= nRows) &amp;&amp; (0 &lt; col &lt;= nCols)
 end
 

@@ -207,7 +207,7 @@ end</code></pre>
 <p>Let’s see how it works.</p>
 <pre class="language-julia"><code># your numbers will likely differ from mine
 [getRandFromLCG() for _ in 1:6]</code></pre>
-<pre class="output"><code>[1404096037, 271132992, 2083883935, 2203018354, 1486780713, 3049418868]</code></pre>
+<pre class="output"><code>[1036937955, 246141670, 161893645, 2195262216, 1872868039, 3394195834]</code></pre>
 <p>A small victory. In result we got some integers that are very hard to predict for a human brain alone.</p>
 <p>Still, the numbers are unwieldy and look quite odd. How can we transform them into a function that returns <code>Float64</code> from the range <code>[0-1)</code>? The key is the modulo operator (<code>%</code> equivalent to <code>rem</code> function) in <code>getRandFromLCG</code>. It is just a remainder after a division and it has an interesting property. The remainder of <code>i</code> divided by <code>m</code> (<code>i % m</code>) is always in the range 0 to <code>m-1</code>, see the example below.</p>
 <pre class="language-julia"><code>[i % 3 for i in 1:7]</code></pre>
@@ -219,7 +219,7 @@ end
 
 # your numbers will likely differ from mine
 [getRand() for _ in 1:3]</code></pre>
-<pre class="output"><code>[0.9196911610197276, 0.16586433490738273, 0.5681296840775758]</code></pre>
+<pre class="output"><code>[0.06968227424658835, 0.12360827531665564, 0.3005394290667027]</code></pre>
 <p>Much better, we reached the first checkpoint. OK, now how to convert it to a random integer generator. Let’s try one step at a time. The <code>getRand()</code> returns a <code>Float64</code> in the range <code>[0-1)</code>. So, if we were to multiply 1 (the upper limit) by let’s say 5 we would get 5, and 0 (the lower limit) times 5 would get us zero. Hence, the following code (<code>floor</code> returns the nearest integer smaller than or equal to a <code>Float64</code>).</p>
 <pre class="language-julia"><code>function getRand(upToExcl::Int)::Int
     @assert 0 &lt; upToExcl &quot;upToExcl must be greater than 0&quot;

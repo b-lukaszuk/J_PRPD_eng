@@ -294,7 +294,7 @@ end
 
 function add(bin1::Str, bin2::Str)::Str
     @assert isBin(bin1) &amp;&amp; isBin(bin2) &quot;both inputs must be binary numbers&quot;
-    bin1, bin2 = getEqlLenBins(bin1, bin2)
+    bin1::Str, bin2::Str = getEqlLenBins(bin1, bin2)
     carriedBit::Char = &#39;0&#39;
     runningBit::Char = &#39;0&#39;
     runningBits::Str = &quot;&quot;

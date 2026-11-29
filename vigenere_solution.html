@@ -232,7 +232,7 @@ end</code></pre>
 <p>Yep, we got the expected “ovnlqbpvt hznzeuz” (with casing consistent with the original message).</p>
 <p>And now for the second part of this exercise. We will code <code>genesis.txt</code> with the passphrase “Julia rocks, believe in its magic.” and see if it changed the frequency distribution of the letters (no single, clearly dominant letter).</p>
 <p>To this end we will mostly use the code from Section <a href="./shift_solution.html#sec:shift_solution">38.2</a> so go there if you need detailed explanations.</p>
-<p>First, lets read the text in and encode it.</p>
+<p>First, let’s read the text in and encode it.</p>
 <pre class="language-julia"><code># adjust the file path if necessary
 # genesis.txt ~31 KiB
 plainTxt = open(&quot;./code_snippets/vigenere/genesis.txt&quot;) do file
@@ -304,7 +304,7 @@ drawFreqComparison(plainTxt, &quot;genesis.txt in plain text&quot;,
 <img src="./images/genesisVigenere.png" alt="Figure 24: Frequency analysis of letters in plain and encrypted book of Genesis." />
 <figcaption aria-hidden="true">Figure 24: Frequency analysis of letters in plain and encrypted book of Genesis.</figcaption>
 </figure>
-<p>The letter distribution definetely got more <a href="https://en.wikipedia.org/wiki/Discrete_uniform_distribution">uniform</a>. This should make cracking the cipher more difficult, but still <a href="https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher#Cryptanalysis">possible</a>.</p>
+<p>The letter distribution definitely got more <a href="https://en.wikipedia.org/wiki/Discrete_uniform_distribution">uniform</a>. This should make cracking the cipher more difficult, but still <a href="https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher#Cryptanalysis">possible</a>.</p>
 <p>The performance of our <code>codeMsg</code> should be comparable to its counterpart in Section <a href="./caesar_solution.html#sec:caesar_solution">39.2</a>. If you expect to work on long text messages you may improve it, e.g. by generating <code>encryptionMaps</code>. It would be a <code>Dict{Int, Dict{Char, Char}}</code> where the key (<code>Int</code>) is a possible shift (<code>0</code> to <code>25</code>) and the value (<code>Dict{Char, Char}</code>) is an <code>encryptionMap</code> (like the one produced by <code>getEncryptionMap</code> in Section <a href="./caesar_solution.html#sec:caesar_solution">39.2</a>) for that shift. You could generate the <code>encryptionMaps</code> only once and use them inside <code>codeMsg</code> based on the shift from <code>shifts::Vec{Int}</code>. I’ll leave this as an extra exercise for you.</p>
 
 

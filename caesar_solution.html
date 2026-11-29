@@ -267,7 +267,7 @@ end</code></pre>
 <p>Time for a test.</p>
 <pre class="language-julia"><code>codeMsg(codedTxt, -13) == code(codedTxt, -13)</code></pre>
 <p>true</p>
-<p>Works the same, still in the above case <code>codeMsg(codedTxt, -13)</code> takes tens of milliseconds to execute, whereas <code>code(codedTxt, -13)</code> only hundreds of microseconds (on my laptop). The human may not tell the difference, but we obtained some 50x speedup thanks to the fact that we do not generate our discs anew for every letter we code. Also the lookup in a dictionary (sometimes called a hash map in other programming languages) is probably faster than a lookup in a vector/string (although this is might be true only for large dictionaries/vectors).</p>
+<p>Works the same, still in the above case <code>codeMsg(codedTxt, -13)</code> takes tens of milliseconds to execute, whereas <code>code(codedTxt, -13)</code> only hundreds of microseconds (on my laptop). The human may not tell the difference, but we obtained some 50x speedup thanks to the fact that we do not generate our discs anew for every letter we code. Also the lookup in a dictionary (sometimes called a hash map in other programming languages) is probably faster than a lookup in a vector/string (although this is likely true only for large dictionaries/vectors).</p>
 
 
 <div class="bottom-nav">

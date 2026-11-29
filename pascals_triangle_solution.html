@@ -245,7 +245,7 @@ end</code></pre>
 <p>Time to format a row.</p>
 <pre class="language-julia"><code>function getFmtRow(
     row::Vec{A}, numLen::Int, rowLen::Int)::Str where A&lt;:Union{Int, Str}
-    fmt(num) = center(num, numLen)
+    fmt(num::A)::Str = center(num, numLen)
     formattedRow::Str = join(map(fmt, row), &quot; &quot;)
     return center(formattedRow, rowLen)
 end</code></pre>
@@ -259,7 +259,8 @@ end</code></pre>
     lastRow::Vec{Int} = triangle[end]
     maxNumWidth::Int = getMaxNumLen(lastRow) + 1
     lastRowWidth::Int = (n+1) * maxNumWidth + n
-    fmtRow(row) = getFmtRow(row, maxNumWidth, lastRowWidth)
+    fmtRow(row::Vec{&lt;:Union{Int, Str}})::Str = getFmtRow(
+        row, maxNumWidth, lastRowWidth)
     formattedTriangle::Str = join(map(fmtRow, triangle), &quot;\n&quot;)
     indicators::Vec{Str} = fill(&quot; &quot;, n+1)
     indicators[k+1] = &quot;∆&quot;

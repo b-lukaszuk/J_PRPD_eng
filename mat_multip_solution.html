@@ -183,7 +183,7 @@ Mousetrap.bind('l', click_next);
 <div class="books-content">
 <h2 data-number="2.2" id="sec:mat_multip_solution"><span class="header-section-number">2.2</span> Solution</h2>
 <p>It appears that in order to multiply two matrices we need to multiply each element in a row from a matrix by each element in a column of another matrix. Once we are done we sum the products. This is called a dot product. So, let’s start with that.</p>
-<pre class="language-julia"><code>function getDotProduct(row::Vec{Int}, col::Vec{Int})
+<pre class="language-julia"><code>function getDotProduct(row::Vec{Int}, col::Vec{Int})::Int
     @assert length(row) == length(col) &quot;row &amp; col must be of equal length&quot;
     return map(*, row, col) |&gt; sum
 end</code></pre>
@@ -206,8 +206,8 @@ map(x -&gt; x + 10, [1, 2, 3])</code></pre>
 <p>Anyway, once we got the vector of products we send it (<a href="https://docs.julialang.org/en/v1/base/base/#Base.:%7C%3E">|&gt;</a>) as an input to <code>sum</code>.</p>
 <p>OK, time for the multiplication itself.</p>
 <pre class="language-julia"><code>function multiply(m1::Matrix{Int}, m2::Matrix{Int})::Matrix{Int}
-    nRowsMat1, nColsMat1 = size(m1)
-    nRowsMat2, nColsMat2 = size(m2)
+    nRowsMat1::Int, nColsMat1::Int = size(m1)
+    nRowsMat2::Int, nColsMat2::Int = size(m2)
     @assert  nColsMat1 == nRowsMat2 &quot;the matrices are incompatible&quot;
     result::Matrix{Int} = zeros(nRowsMat1, nColsMat2)
     for r in 1:nRowsMat1
@@ -220,8 +220,8 @@ end</code></pre>
 <p>The above is a translation of the algorithm from the links provided in the task description (see Section <a href="./mat_multip_problem.html#sec:mat_multip_problem">2.1</a>). First we get our matrices dimensions and perform a compatibility check with <code>@assert</code>. Then we initialize an empty matrix (<code>result</code>) with the appropriate dimensions (we use <code>zeros</code>, so 0s are the placeholders stored in its cells). Finally, we get the dot products of every row (<code>for r</code>) in <code>m1</code> by every column (<code>for c</code>) in <code>m2</code> and place them to the appropriate cells in the <code>result</code> matrix.</p>
 <p>Alternatively, if you are not a fan of nesting, you may use Julia’s simplified nested for loop syntax. It works the same as the previous code snippet.</p>
 <pre class="language-julia"><code>function multiply(m1::Matrix{Int}, m2::Matrix{Int})::Matrix{Int}
-    nRowsMat1, nColsMat1 = size(m1)
-    nRowsMat2, nColsMat2 = size(m2)
+    nRowsMat1::Int, nColsMat1::Int = size(m1)
+    nRowsMat2::Int, nColsMat2::Int = size(m2)
     @assert  nColsMat1 == nRowsMat2 &quot;the matrices are incompatible&quot;
     result::Matrix{Int} = zeros(nRowsMat1, nColsMat2)
     for r in 1:nRowsMat1, c in 1:nColsMat2

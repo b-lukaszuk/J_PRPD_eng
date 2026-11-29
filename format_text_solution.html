@@ -295,7 +295,7 @@ end</code></pre>
     @assert(length(col1lines) &gt;= length(col2lines),
             &quot;col1lines must have &gt;= elements than col2lines&quot;)
     result::Vec{Str} = fill(&quot;&quot;, length(col1lines))
-    emptyColPad = padLine(&quot;&quot;, 0, length(col1lines[1]))
+    emptyColPad::Str = padLine(&quot;&quot;, 0, length(col1lines[1]))
     for i in eachindex(col1lines)
         result[i] = string(col1lines[i], COL_SEP,
                            get(col2lines, i, emptyColPad))
