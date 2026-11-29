@@ -15,7 +15,7 @@ A reminder of how to deal with packages and \*.toml files can be found
 
 ## Problem {#sec:transcription_problem}
 
-The genetic material of an eucariotic cell is located in its nucleus in the form
+The genetic material of an eukaryotic cell is located in its nucleus in the form
 of a nucleic acid ([DNA](https://en.wikipedia.org/wiki/DNA) to be precise). At
 one point DNA fragments serve as matrices to produce proteins that build our
 bodies and perform some actions within it (e.g. like hormones or enzymes). Such
