@@ -292,7 +292,6 @@ And now for the alphabetical sort (`getEngNumeral` was a solution for the
 problem in @sec:cheque_problem. Here, we passed it without `by=` because in `qs`
 it is a positional argument).
 
-
 ```jl
 s = """
 qs(collect(1:10), getEngNumeral)
