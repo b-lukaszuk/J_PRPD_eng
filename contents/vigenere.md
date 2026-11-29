@@ -223,7 +223,7 @@ drawFreqComparison(plainTxt, "genesis.txt in plain text",
 
 ![Frequency analysis of letters in plain and encrypted book of Genesis.](./images/genesisVigenere.png){#fig:genesisVigenere.png}
 
-The letter distribution definetely got more
+The letter distribution definitely got more
 [uniform](https://en.wikipedia.org/wiki/Discrete_uniform_distribution). This
 should make cracking the cipher more difficult, but still
 [possible](https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher#Cryptanalysis).
