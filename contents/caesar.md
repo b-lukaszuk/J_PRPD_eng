@@ -77,7 +77,6 @@ Appears to be working as intended. Now, even a greatest journey begins with a
 first step. Therefore, in order to encode any text we need to be able to encode
 a single character.
 
-
 ```jl
 s = """
 function codeChar(c::Char, rotBy::Int)::Char
