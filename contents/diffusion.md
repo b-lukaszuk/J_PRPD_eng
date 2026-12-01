@@ -268,6 +268,15 @@ Finally, crème de la crème, the simulation itself.
 s = """
 DELAY_SEC = 0.1
 
+function emptyContainer!(container::Matrix{Char})::Nothing
+    for c in 1:N_COLS, r in 1:N_ROWS
+        if isWithinContainer((r, c))
+            container[r, c] = ' '
+        end
+    end
+    return nothing
+end
+
 function simulateBrownianMotions(nCycles::Int=N_CYCLES)::Nothing
     @assert 500 <= nCycles <= 1e5 "nCycles must be in range [500, 1e5]"
 
@@ -298,8 +307,8 @@ replace(sc(s), "DELAY_SEC =" => "const DELAY_SEC =")
 Nothing special here, we just declare `container`/`molecules` and initialize
 them with the appropriate values. Then, `for` each cycle `1:nCycles` we
 `make1BrownianCycleShift`, remove the old molecule symbols from the `container`
-(`emptyContainer`), add the symbols of new, shifted molecules
-(`addMolecules2container`), pause for a moment (`sleep`) and redraw everything
+(`emptyContainer!`), add the symbols of new, shifted molecules
+(`addMolecules2container!`), pause for a moment (`sleep`) and redraw everything
 (`redrawDisplay`).
 
 All that's left to do is to add the `main` function since the app is meant to be
