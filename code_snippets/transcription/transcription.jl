@@ -10,7 +10,21 @@ filesize(filePath)
 dna = open(filePath) do file
     read(file, Str)
 end
-dna[1:75]
+
+# getCounts is defined at
+# https://b-lukaszuk.github.io/RJ_BS_eng/statistics_prob_theor_practice.html
+function getCounts(v::Vector{T})::Dict{T,Int} where T
+    counts::Dict{T,Int} = Dict()
+    for elt in v
+        counts[elt] = get(counts, elt, 0) + 1
+    end
+    return counts
+end
+
+# split(string, "") - splits string into single characters
+getCounts(split(dna, "")) # listing all characters
+
+dna[1:75] # sneak peak
 
 dna = replace(dna, " " => "", "\n" => "")
 dna[1:75]

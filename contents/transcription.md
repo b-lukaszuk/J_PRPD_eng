@@ -79,14 +79,42 @@ s = """
 dna = open(filePath) do file
 	read(file, Str)
 end
-dna[1:75]
 """
-replace(sco(s), Regex("\ncggtcccac") => "\\\\ncggtcccac")
+sc(s)
 ```
 
 > Note. For large files you should probably read it line by line with something
 > like `for line in eachline(file) #do sth with line# end` or use a dedicated
 > library.
+
+Let's inspect the data by using
+
+```jl
+s = """
+# getCounts is defined/explained at
+# https://b-lukaszuk.github.io/RJ_BS_eng/statistics_prob_theor_practice.html
+function getCounts(v::Vector{T})::Dict{T,Int} where T
+    counts::Dict{T,Int} = Dict()
+    for elt in v
+        counts[elt] = get(counts, elt, 0) + 1
+    end
+    return counts
+end
+
+# split(string, "") - splits string into single characters
+getCounts(split(dna, "")) # listing all characters
+"""
+sco(s)
+```
+
+and
+
+```jl
+s = """
+dna[1:75] # sneak peak
+"""
+replace(sco(s), Regex("\ncggtcccac") => "\\\\ncggtcccac")
+```
 
 The nucleotide bases (`a`, `c`, `t`, `g`) are grouped by 10. Moreover, notice
 the `\n` character on the right. It is a
