@@ -175,7 +175,7 @@ sc(s)
 
 We begin, by defining a few variables. For instance, `princLeft` will hold
 principal sill left to pay after a month, `princPaid` will contain the value of
-principal paid off in a given month, `intrPaid` will store the interest paid to
+principal paid off in a given month, `interPaid` will store the interest paid to
 a bank in a given month. The above will be used in the `for` loop and will
 change month by month. Next, the variables that will be used in the `Summary`
 struct returned by our function (`totalInterestPaid`, `totalInterestPaid`,
@@ -303,6 +303,6 @@ sco(s)
 ```
 
 So if the calculations were accurate in this scenario we would have saved (in
-nominal money) \$40,972 in interests, whereas gained extra \$30,593 (to our
+nominal money) \$40,972 in interests, whereas gained extra \$30,539 (to our
 initial \$20,000) on the bank deposit (compare with
 @sec:compound_interest_problem_a1). Advantage over-payment.
