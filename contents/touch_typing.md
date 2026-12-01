@@ -43,11 +43,11 @@ of our input. To that end we will reuse some of the code (see `getRed` and
 # https://en.wikipedia.org/wiki/ANSI_escape_code#Colors
 # the functions change foreground color
 function getRed(c::Char)::Str
-    return "\x1b[31m" * s * "\x1b[0m"
+    return "\x1b[31m" * c * "\x1b[0m"
 end
 
 function getGreen(c::Char)::Str
-    return "\x1b[32m" * s * "\x1b[0m"
+    return "\x1b[32m" * c * "\x1b[0m"
 end
 
 function getColoredTxt(typedTxt::Str, referenceTxt::Str)::Str
