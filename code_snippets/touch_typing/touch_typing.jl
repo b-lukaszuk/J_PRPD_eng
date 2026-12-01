@@ -7,16 +7,16 @@ const Str = String
 const Vec = Vector
 
 # https://en.wikipedia.org/wiki/ANSI_escape_code#Colors
-function getGreenFG(c::Union{Char, Str})::Str
-    return "\x1b[32m" * c * "\x1b[0m"
+function getGreenFG(charOrStr::Union{Char, Str})::Str
+    return "\x1b[32m" * charOrStr * "\x1b[0m"
 end
 
-function getRedFG(c::Union{Char, Str})::Str
-    return "\x1b[31m" * c * "\x1b[0m"
+function getRedFG(charOrStr::Union{Char, Str})::Str
+    return "\x1b[31m" * charOrStr * "\x1b[0m"
 end
 
-function getRedBG(c::Union{Char, Str})::Str
-    return "\x1b[41m" * c * "\x1b[0m"
+function getRedBG(charOrStr::Union{Char, Str})::Str
+    return "\x1b[41m" * charOrStr * "\x1b[0m"
 end
 
 function isAbort(c::Char)::Bool
