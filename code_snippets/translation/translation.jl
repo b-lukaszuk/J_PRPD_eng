@@ -57,7 +57,21 @@ filesize(filePath)
 mRna = open(filePath) do file
     read(file, Str)
 end
-mRna[1:75]
+
+# getCounts is defined/explained at
+# https://b-lukaszuk.github.io/RJ_BS_eng/statistics_prob_theor_practice.html
+function getCounts(v::Vector{T})::Dict{T,Int} where T
+    counts::Dict{T,Int} = Dict()
+    for elt in v
+        counts[elt] = get(counts, elt, 0) + 1
+    end
+    return counts
+end
+
+# split(string, "") - splits string into single characters
+getCounts(split(mRna, "")) # listing all characters
+
+mRna[1:75] # sneak peak
 
 # uppercasing the letters
 mRna = uppercase(mRna)
@@ -72,7 +86,8 @@ function getAA(codon::Str,
     return aaIUPAC
 end
 
-function translate(mRnaSeq::Str)::Str
+function translate(mRnaSeq::Str, startCodon::Str="AUG")::Str
+    @assert startswith(mRnaSeq, startCodon) "$startCodon must be 1-st codon"
     len::Int = length(mRnaSeq)
     @assert len % 3 == 0 "the number of bases must be a multiple of 3"
     aas::Vec{Str} = fill("", Int(len/3))
@@ -95,7 +110,8 @@ protein = translate(mRna)
 expectedAAseq == protein
 
 # functional programming solution
-function translate2(mRnaSeq::Str)::Str
+function translate2(mRnaSeq::Str, startCodon::Str="AUG")::Str
+    @assert startswith(mRnaSeq, startCodon) "$startCodon must be 1-st codon"
     len::Int = length(mRnaSeq)
     @assert len % 3 == 0 "the number of bases is not a multiple of 3"
     ranges::Vec{UnitRange{Int}} = map(:, 1:3:len, 3:3:len)

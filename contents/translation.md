@@ -117,14 +117,42 @@ filesize(filePath)
 sco(s)
 ```
 
-OK, it's less than 1 KiB. Let's read it and get a preview of the data.
+OK, it's less than 1 KiB. Let's read it.
 
 ```jl
 s = """
 mRna = open(filePath) do file
 	read(file, Str)
 end
-mRna[1:60]
+"""
+sc(s)
+```
+
+Now, time to inspect the data with
+
+```jl
+s = """
+# getCounts is defined/explained at
+# https://b-lukaszuk.github.io/RJ_BS_eng/statistics_prob_theor_practice.html
+function getCounts(v::Vector{T})::Dict{T,Int} where T
+    counts::Dict{T,Int} = Dict()
+    for elt in v
+        counts[elt] = get(counts, elt, 0) + 1
+    end
+    return counts
+end
+
+# split(string, "") - splits string into single characters
+getCounts(split(mRna, "")) # listing all characters
+"""
+sco(s)
+```
+
+and
+
+```jl
+s = """
+mRna[1:75] # sneak peak
 """
 sco(s)
 ```
@@ -171,16 +199,18 @@ Now, time for translation.
 
 ```jl
 s = """
-function translate(mRnaSeq::Str)::Str
+function translate(mRnaSeq::Str, startCodon::Str="AUG")::Str
+    @assert startswith(mRnaSeq, startCodon) "\$startCodon must be 1-st codon"
     len::Int = length(mRnaSeq)
     @assert len % 3 == 0 "the number of bases must be a multiple of 3"
     aas::Vec{Str} = fill("", Int(len/3))
     aaInd::Int = 0
-	codon::Str, aa::Str = "", ""
+    codon::Str, aa::Str = "", ""
     for i in 1:3:len
         aaInd += 1
         codon = mRnaSeq[i:(i+2)]
         aa = getAA(codon)
+        # if block could be replaced with: aa == "Stop" && break
         if aa == "Stop"
             break
         end
@@ -234,7 +264,8 @@ may try something like.
 s = """
 import Base.Iterators.takewhile as takewhile
 
-function translate2(mRnaSeq::Str)::Str
+function translate2(mRnaSeq::Str, startCodon::Str="AUG")::Str
+    @assert startswith(mRnaSeq, startCodon) "\$startCodon must be 1-st codon"
     len::Int = length(mRnaSeq)
     @assert len % 3 == 0 "the number of bases is not a multiple of 3"
     ranges::Vec{UnitRange{Int}} = map(:, 1:3:len, 3:3:len)
@@ -268,7 +299,7 @@ sco(s)
 ```
 
 Works as expected. The functional solution (`translate2`) often has fewer lines
-of code (8 vs 17 for `translate2` and `translate`, respectively). It also
+of code (9 vs 19 for `translate2` and `translate`, respectively). It also
 consists of a series of consecutive logical steps, which is quite nice. However,
 for a beginner (or someone that doesn't know this paradigm well) it appears more
 enigmatic (and therefore off-putting). Moreover, in general it is expected to be
