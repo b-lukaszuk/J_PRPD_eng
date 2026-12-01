@@ -186,11 +186,11 @@ Mousetrap.bind('l', click_next);
 <pre><code># https://en.wikipedia.org/wiki/ANSI_escape_code#Colors
 # the functions change foreground color
 function getRed(c::Char)::Str
-    return &quot;\x1b[31m&quot; * s * &quot;\x1b[0m&quot;
+    return &quot;\x1b[31m&quot; * c * &quot;\x1b[0m&quot;
 end
 
 function getGreen(c::Char)::Str
-    return &quot;\x1b[32m&quot; * s * &quot;\x1b[0m&quot;
+    return &quot;\x1b[32m&quot; * c * &quot;\x1b[0m&quot;
 end
 
 function getColoredTxt(typedTxt::Str, referenceTxt::Str)::Str
