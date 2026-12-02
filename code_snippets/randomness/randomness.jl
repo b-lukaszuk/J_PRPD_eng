@@ -110,6 +110,7 @@ x = getRandn(100)
 St.mean(x), St.std(x)
 
 function getRandn(n::Int, mean::Flt, std::Flt)::Vec{Flt}
+    @assert std > 0 "std must be > 0"
     return mean .+ std .* getRandn(n)
 end
 

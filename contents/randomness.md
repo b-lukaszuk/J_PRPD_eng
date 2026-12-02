@@ -387,6 +387,7 @@ say 100? It's easy as well, we just add 100 to every number from a distribution.
 ```jl
 s = """
 function getRandn(n::Int, mean::Flt, std::Flt)::Vec{Flt}
+    @assert std > 0 "std must be > 0"
     return mean .+ std .* getRandn(n)
 end
 
