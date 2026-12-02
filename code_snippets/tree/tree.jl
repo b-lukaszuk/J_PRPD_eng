@@ -16,10 +16,12 @@ function printCatalogTree!(path::Str, pad::Str,
         if isfile(newPath)
             println(newPad, name)
             count["nFiles"] += 1
-        else
+        elseif isdir(newPath)
             println(newPad, name, "/")
             count["nDirs"] += 1
             printCatalogTree!(newPath, pad * "    |", count)
+        else
+            nothing # print only files or directories
         end
     end
     return nothing
@@ -27,7 +29,7 @@ end
 
 function printCatalogTree(path::Str)::Nothing
     if !isdir(path)
-        println("The path $path/ does not exist.")
+        println("$path/ doesn't exist or isn't a directory.")
         return nothing
     end
     println(path, "/")

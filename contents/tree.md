@@ -52,9 +52,11 @@ function printCatalogTree(path::Str, pad::Str)::Nothing
         newPath = joinpath(path, name)
         if isfile(newPath)
             println(newPad, name)
-        else
+        elseif isdir(newPath)
             println(newPad, name, "/")
             printCatalogTree(newPath, newPad)
+		else
+            nothing # print only files or directories
         end
     end
     return nothing
@@ -62,7 +64,7 @@ end
 
 function printCatalogTree(path::Str)::Nothing
     if !isdir(path)
-        println("The path $path/ does not exist.")
+        println("$path/ doesn't exist or isn't a directory.")
         return nothing
     end
     println(path, "/")
@@ -74,7 +76,7 @@ end
 The function is rather simple. We walk through every entry (`for name`) in the
 examined directory (`path`). As we go `name` is converted to `newPath` which
 will be examined in a moment. If `newPath` is a file (`isfile`) we just print
-it, otherwise (`else`) it is a directory and we print it with `"/"` to make it
+it, otherwise (`elseif`) if it is a directory we print it with `"/"` to make it
 stand out. Moreover, we go inside of it with `printCatalogTree` (recursive call)
 to print its contents. For every nesting of `printCatalogTree` we update the
 padding `newPad` by increasing the indentation with `* " "`.
@@ -112,9 +114,11 @@ function printCatalogTree(path::Str, pad::Str)::Nothing
         newPath = joinpath(path, name)
         if isfile(newPath)
             println(newPad, name)
-        else
+        elseif isdir(newPath)
             println(newPad, name, "/")
             printCatalogTree(newPath, pad * "    |")
+		else
+            nothing # print only files or directories
         end
     end
     return nothing
@@ -122,7 +126,7 @@ end
 
 function printCatalogTree(path::Str)::Nothing
     if !isdir(path)
-        println("The path $path/ does not exist.")
+        println("$path/ doesn't exist or isn't a directory.")
         return nothing
     end
     println(path, "/")
@@ -165,10 +169,12 @@ function printCatalogTree!(path::Str, pad::Str,
         if isfile(newPath)
             println(newPad, name)
             count["nFiles"] += 1
-        else
+        elseif isdir(newPath)
             println(newPad, name, "/")
             count["nDirs"] += 1
             printCatalogTree!(newPath, pad * "    |", count)
+		else
+            nothing # print only files or directories
         end
     end
     return nothing
@@ -176,7 +182,7 @@ end
 
 function printCatalogTree(path::Str)::Nothing
     if !isdir(path)
-        println("The path $path/ does not exist.")
+        println("$path/ doesn't exist or isn't a directory.")
         return nothing
     end
     println(path, "/")
@@ -255,4 +261,5 @@ printCatalogTree(joinpath(homedir(), "Desktop", "catalog_zzz"))
 0 directories, 0 files
 ```
 
-OK, that's it. Another tiny utility under our belts.
+OK, that's it. Another tiny utility under our belts. It should work fine if the
+catalog is not too voluminous and not too deeply nested.
