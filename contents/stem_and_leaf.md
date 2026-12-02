@@ -24,8 +24,8 @@ So here is a task for you:
 
 - read the Wikipedia's description of how the plot is constructed
 - write the function that displays stem and leaf plot for positive integers
-- extend it to work also with negative integers
-- extend it to work also with floats
+- extend it to work also with negative integers (the ones from the wiki page)
+- extend it to work also with floats (the ones from the wiki page)
 
 As a minimal test, make sure it works correctly on the examples from the
 [Wikipedia's web page](https://en.wikipedia.org/wiki/Stem-and-leaf_display),
