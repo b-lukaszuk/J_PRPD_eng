@@ -143,7 +143,7 @@ s = """
 # isEventFn(Dict{Int, Int}) -> Bool
 function getProbSuccess(nPeople::Int, isEventFn::Function,
                         nSimulations::Int=100_000)::Flt
-    @assert 5 <= nPeople <= 366 "nPeople must be in range [5-365]"
+    @assert 5 <= nPeople <= 365 "nPeople must be in range [5-365]"
     @assert 1e4 <= nSimulations <= 1e6 "nSimulations not in range [1e4-1e6]"
     successes::Vec{Bool} = Vec{Bool}(undef, nSimulations)
     for i in 1:nSimulations
@@ -191,15 +191,18 @@ So, with 23 people at a party the probability that any 2 of them have a birthday
 on the same day is roughly 50% or 0.5. The probability, that any person was born
 the same day that I have been born is around 8% or 0.08 for 30 people at a
 party. Actually, this last probability is fairly straightforward to
-calculate. For the reasons explained
+estimate. For the reasons explained
 [here](https://b-lukaszuk.github.io/RJ_BS_eng/statistics_intro_probability_properties.html)
-it is just $\frac{1}{365}*{n\ people\ at\ party}$ so our [mean absolute
+it is just $\frac{1}{365}*{n\ people\ at\ party}$ (simplification, assumes that
+birthdays are independent and mutually exclusive), so our [mean absolute
 error](https://en.wikipedia.org/wiki/Mean_absolute_error) is roughly equal to:
 
 ```jl
 s = """
 import Statistics as St
 
+# simplified estimation
+# assumes that birthdays are independent and mutually exclusive
 probsMyBdayTheor = (1/365) .* peopleAtParty
 (probsMyBday .- probsMyBdayTheor) .|> abs |> St.mean
 """

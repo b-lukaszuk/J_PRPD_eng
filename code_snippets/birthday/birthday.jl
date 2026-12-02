@@ -57,6 +57,8 @@ peopleAtParty = 5:30
 probsAnySameBdays = [getProbSuccess(n, nSameBdays) for n in peopleAtParty]
 probsMyBday = [getProbSuccess(n, anyMyBday) for n in peopleAtParty]
 
+# simplified estimation
+# assumes that birthdays are independent and mutually exclusive
 probsMyBdayTheor = (1/365) .* peopleAtParty
 (probsMyBday .- probsMyBdayTheor) .|> abs |> St.mean
 
