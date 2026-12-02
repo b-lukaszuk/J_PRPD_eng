@@ -47,7 +47,7 @@ function isBin(bin::Char)::Bool
 end
 
 function isBin(bin::Str)::Bool
-    return isBin.(collect(bin)) |> all
+    return isempty(bin) ? false : isBin.(collect(bin)) |> all
 end
 
 function bin2dec(bin::Str)::Int

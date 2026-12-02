@@ -75,7 +75,7 @@ only for 8 numbers (in binary: [000-111], in decimal: [0-7]). Each slot (from
 right to left) represents subsequent powers of two, i.e. ones ($2^0 = 1$), twos
 ($2^1 = 2$), fours ($2^2 = 4$), and eights ($2^3 = 8$). Once again we sum the
 digits to get our encoded number `1110` =
-$1*2^3 + 1*2^2 + 1*2^1 + 1*2^0$ = $1*8 + 1*4 + 1*2 + 1*0$ =
+$1*2^3 + 1*2^2 + 1*2^1 + 0*2^0$ = $1*8 + 1*4 + 1*2 + 0*1$ =
 `sum([1*8, 1*4, 1*2, 1*0])` = `jl sum([1*8, 1*4, 1*2, 1*0])`. Time to put that
 knowledge to good use by writing our `dec2bin`.
 
@@ -166,7 +166,7 @@ function isBin(bin::Char)::Bool
 end
 
 function isBin(bin::Str)::Bool
-    return isBin.(collect(bin)) |> all
+    return isempty(bin) ? false : isBin.(collect(bin)) |> all
 end
 
 function bin2dec(bin::Str)::Int
@@ -249,7 +249,7 @@ need to handle the overflow, e.g. when we add $26 + 8$, first we add 8 and 6 to
 get 14. Four (the second digit of 14) becomes the running bit and 1 (the first
 digit of 14) becomes a carried bit that we add to 2 (the first digit in 26) to
 get our final score which is 34. By analogy, `add(bin1::Char, bin2::Char)`
-returns a tuple (`Tuple{Int, Int}`) with the carried and running bit,
+returns a tuple (`Tuple{Char, Char}`) with the carried and running bit,
 respectively.
 
 Additionally, we defined `getEqlLenBins` that makes sure the two numbers (`bin1`
