@@ -190,26 +190,7 @@ sc(s)
 So, with 23 people at a party the probability that any 2 of them have a birthday
 on the same day is roughly 50% or 0.5. The probability, that any person was born
 the same day that I have been born is around 8% or 0.08 for 30 people at a
-party. Actually, this last probability is fairly straightforward to
-estimate. For the reasons explained
-[here](https://b-lukaszuk.github.io/RJ_BS_eng/statistics_intro_probability_properties.html)
-it is just $\frac{1}{365}*{n\ people\ at\ party}$ (simplification, assumes that
-birthdays are independent and mutually exclusive), so our [mean absolute
-error](https://en.wikipedia.org/wiki/Mean_absolute_error) is roughly equal to:
-
-```jl
-s = """
-import Statistics as St
-
-# simplified estimation
-# assumes that birthdays are independent and mutually exclusive
-probsMyBdayTheor = (1/365) .* peopleAtParty
-(probsMyBday .- probsMyBdayTheor) .|> abs |> St.mean
-"""
-sco(s)
-```
-
-which isn't all that bad.
+party.
 
 As a mini-exercise you may tweak the code a little and estimate the probability
 that any 3 people at a party were born on the same day.

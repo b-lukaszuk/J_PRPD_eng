@@ -57,11 +57,6 @@ peopleAtParty = 5:30
 probsAnySameBdays = [getProbSuccess(n, nSameBdays) for n in peopleAtParty]
 probsMyBday = [getProbSuccess(n, anyMyBday) for n in peopleAtParty]
 
-# simplified estimation
-# assumes that birthdays are independent and mutually exclusive
-probsMyBdayTheor = (1/365) .* peopleAtParty
-(probsMyBday .- probsMyBdayTheor) .|> abs |> St.mean
-
 # figure from the chapter
 fig = Cmk.Figure();
 ax = Cmk.Axis(fig[1, 1], limits=(0, 31, 0, 0.75),
