@@ -38,9 +38,9 @@ UNITS_AND_TEENS = Dict(1 => "one",
                              17 => "seventeen", 18 => "eighteen",
                              19 => "nineteen")
 
-TENS = Dict(2 => "twenty", 3 => "thrity",
+TENS = Dict(2 => "twenty", 3 => "thirty",
                   4 => "forty", 5 => "fifty", 6 => "sixty",
-                  7 => "seventy", 8 => "eigthy", 9 => "ninety")
+                  7 => "seventy", 8 => "eighty", 9 => "ninety")
 """
 replace(sc(s), r"\bUNITS" => "const UNITS", r"\bTENS " => "const TENS ")
 ```

@@ -15,9 +15,9 @@ const UNITS_AND_TEENS = Dict(1 => "one",
                              17 => "seventeen", 18 => "eighteen",
                              19 => "nineteen")
 
-const TENS = Dict(2 => "twenty", 3 => "thrity",
+const TENS = Dict(2 => "twenty", 3 => "thirty",
                   4 => "forty", 5 => "fifty", 6 => "sixty",
-                  7 => "seventy", 8 => "eigthy", 9 => "ninety")
+                  7 => "seventy", 8 => "eighty", 9 => "ninety")
 
 function getEngNumeralUpto99(n::Int)::Str
     @assert 1 <= n <= 99 "n must be in range [1-99]"
