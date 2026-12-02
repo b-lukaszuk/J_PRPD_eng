@@ -140,19 +140,16 @@ end
 
 fmtMoney.(nums) .* " USD"
 
-function getDollarsCents(money::Flt)::Tuple{Int, Int}
-    @assert money >= 0 "money must be >= 0"
-    integralPart::Int = floor(Int, money)
-    decimalPart::Flt = money % 1
-    return (integralPart, round(Int, decimalPart*100))
-end
-
 function fmtMoney(n::Flt)::Str
     @assert n >= 0 "n must be >= 0"
-    dollars::Int, cents::Int = getDollarsCents(n)
-    result::Str = fmtMoney(dollars)
-    return string(result, ".", cents)
+    n::Flt = round(n, digits=2) # Flt is passed as a copy
+    dollars::Int = floor(Int, n)
+    cents::Int = round(Int, (n % 1) * 100)
+    formattedDollars::Str = fmtMoney(dollars)
+    formattedCents::Str = lpad(cents, 2, "0")
+    return string(formattedDollars, ".", formattedCents)
 end
 
-nums = [0, 0.1, 1, 1.2, 12., 12.34, 123.456, 1234, 12345, 12345.67, 123456.7, 1234567.89]
+nums = [0, 0.01, 0.1, 1, 1.2, 12., 12.34, 123.456, 123.997, 1234, 12345,
+        12345.67, 123456.7, 123456.08, 1234567.89]
 fmtMoney.(nums) .* " USD"

@@ -144,8 +144,8 @@ character used to represent a digit (`0` or `1` or `2` or ...). In general the
 contents of a positive character class are interpreted literally with the
 exception of `\`, `^` at the beginning, and `-` between two characters. In the
 last case, the hyphen (`-`) means any character within a range. Typically its
-used in the following configurations: `[0-9]`, `[a-z]`, `[A-Z]`, `[A-z]`, or
-`[A-z0-9]`. The range is likely determined based on the underlying codes
+used in the following configurations: `[0-9]`, `[a-z]`, `[A-Z]`, `[A-Za-z]`, or
+`[A-Za-z0-9]`. The range is likely determined based on the underlying codes
 (e.g. like [ASCII](https://en.wikipedia.org/wiki/ASCII)). Therefore, if you want
 to match any letter (capital or small) the regex must be written as `[A-z]` and
 not `[a-Z]`. Anyway, in our case a regex of the form `r"[0-9][0-9][0-9][0-9]"`)
@@ -338,6 +338,8 @@ This time we got a few random telephone numbers.
 
 ```jl
 s = """
+import Random as Rnd
+
 Rnd.seed!(9)
 telNums = [join(Rnd.rand(string.(0:9), 9)) for _ in 1:3]
 """
@@ -566,8 +568,8 @@ Can you modify your program so that it handles the following numbers correctly
 as well (e.g. `12345.678` should become "12,345.68 USD"):
 
 ```
-nums = [0, 0.1, 1, 1.2, 12., 12.34, 123.456,
-	1234, 12345, 12345.67, 123456.7, 1234567.89]
+nums = [0, 0.01, 0.1, 1, 1.2, 12., 12.34, 123.456, 123.997, 1234, 12345,
+        12345.67, 123456.7, 123456.08, 1234567.89]
 ```
 
 Well, let's find out. Good luck.
@@ -910,48 +912,42 @@ split a number into dollars (integers) and cents (two digits after comma,
 rounded if necessary).
 
 ```
-function getDollarsCents(money::Flt)::Tuple{Int, Int}
-    @assert money >= 0 "money must be >= 0"
-    integralPart::Int = floor(Int, money)
-    decimalPart::Flt = money % 1
-    return (integralPart, round(Int, decimalPart*100))
-end
-```
-
-Once we got it, we will use `fmtMoney(n::Int)::Str` to format the dollars to
-which we'll append the cents:
-
-```
 function fmtMoney(n::Flt)::Str
     @assert n >= 0 "n must be >= 0"
-    dollars::Int, cents::Int = getDollarsCents(n)
-    result::Str = fmtMoney(dollars)
-    return string(result, ".", cents)
+    n::Flt = round(n, digits=2) # Flt is passed as a copy
+    dollars::Int = floor(Int, n)
+    cents::Int = round(Int, (n % 1) * 100)
+    formattedDollars::Str = fmtMoney(dollars)
+    formattedCents::Str = lpad(cents, 2, "0")
+    return string(formattedDollars, ".", formattedCents)
 end
 ```
 
 Time to test it out:
 
 ```
-nums = [0, 0.1, 1, 1.2, 12., 12.34, 123.456,
-	1234, 12345, 12345.67, 123456.7, 1234567.89]
+nums = [0, 0.01, 0.1, 1, 1.2, 12., 12.34, 123.456, 123.997, 1234, 12345,
+        12345.67, 123456.7, 123456.08, 1234567.89]
 
 fmtMoney.(nums) .* " USD"
 ```
 
 ```
 [
-	"0.0 USD",
+	"0.00 USD",
+	"0.01 USD",
 	"0.10 USD",
-	"1.0 USD",
+	"1.00 USD",
 	"1.20 USD",
-	"12.0 USD",
+	"12.00 USD",
 	"12.34 USD",
 	"123.46 USD",
-	"1,234.0 USD",
-	"12,345.0 USD",
+	"124.00 USD",
+	"1,234.00 USD",
+	"12,345.00 USD",
 	"12,345.67 USD",
 	"123,456.70 USD",
+	"123,456.08 USD",
 	"1,234,567.89 USD"
 ]
 ```
