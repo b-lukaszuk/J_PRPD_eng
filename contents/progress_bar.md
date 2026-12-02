@@ -62,15 +62,15 @@ interpolation](https://docs.julialang.org/en/v1/manual/strings/#string-interpola
 Printing a string of 100 characters (actually a bit more) may not look good on
 some terminals (by default many terminals are 80 characters wide). That is why
 we may want to limit ourselves to a smaller value of characters
-(`maxNumOfChars`) for the progress bar and rescale the percentage (`perc`)
+(`maxNumChars`) for the progress bar and rescale the percentage (`perc`)
 accordingly (see below).
 
 ```jl
 s3 = """
 function getProgressBar(perc::Int)::Str
     @assert 0 <= perc <= 100 "perc must be in range [0-100]"
-    maxNumOfChars::Int = 50
-    p::Int = round(Int, perc / (100 / maxNumOfChars))
+    maxNumChars::Int = 50
+    p::Int = round(Int, perc / (100 / maxNumChars))
     return "|" ^ p * "." ^ (maxNumChars-p) * xxx
 end
 """
