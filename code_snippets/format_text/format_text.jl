@@ -95,7 +95,12 @@ end
 
 function getJustifiedLines(txt::Str, targetLineLen::Int=MAX_LINE_LEN)::Vec{Str}
     lines::Vec{Str} = getLines(txt, targetLineLen)
-    return map(line -> justifyLine(line, line == lines[end], targetLineLen), lines)
+    len::Int = length(lines) # needed for last line detection
+    result::Vec{Str} = fill("", len)
+    for (i, line) in enumerate(lines)
+        result[i] = justifyLine(line, i == len, targetLineLen)
+    end
+    return result
 end
 
 function connectColumns(col1lines::Vec{Str}, col2lines::Vec{Str})::Vec{Str}

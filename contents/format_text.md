@@ -307,11 +307,14 @@ in a `line` with `spaces` (regular and extra), which we `return`. And voila, all
 that's left to do is to justify every line
 
 ```
-function getJustifiedLines(txt::Str,
-                           targetLineLen::Int=MAX_LINE_LEN)::Vec{Str}
+function getJustifiedLines(txt::Str, targetLineLen::Int=MAX_LINE_LEN)::Vec{Str}
     lines::Vec{Str} = getLines(txt, targetLineLen)
-    return map(line -> justifyLine(
-        line, line == lines[end], targetLineLen), lines)
+    len::Int = length(lines) # needed for last line detection
+    result::Vec{Str} = fill("", len)
+    for (i, line) in enumerate(lines)
+        result[i] = justifyLine(line, i == len, targetLineLen)
+    end
+    return result
 end
 ```
 
@@ -337,7 +340,7 @@ end
 
 function getDoubleColumn(txt::Str,
                          targetLineLen::Int=MAX_LINE_LEN)::Vec{Str}
-    @assert 19 < targetLineLen < 31 "targetLineLen must be in range [20-30]"
+    @assert 19 < targetLineLen < 61 "targetLineLen must be in range [20-60]"
     lines::Vec{Str} = getJustifiedLines(
         txt, div(targetLineLen, 2) - div(length(COL_SEP), 2)) # 2 - nCols
     midPoint::Int = ceil(Int, length(lines)/2)
