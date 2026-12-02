@@ -101,11 +101,12 @@ Believe it or not, but that last one you can calculate fairly easily yourself if
 you apply [the Gauss
 method](https://www.nctm.org/Publications/TCM-blog/Blog/The-Story-of-Gauss/).
 
-Anyway, usually recursion is not very effective and it can be replaced with
-loops. Moreover, too big input, e.g. `1:100_000`, will likely cause an error
-with `recSum`, but not with the built-in `sum`. Still, for some problems
-recursion is an easy to implement and elegant solution that gets the job
-done. Therefore, it is worth to have this technique in your programming toolbox.
+Anyway, usually recursion is not very effective (`recSum` works, but it got poor
+performance) and it can be replaced with loops. Moreover, too big input,
+e.g. `1:100_000`, will likely cause an error with `recSum`, but not with the
+built-in `sum`. Still, for some problems recursion is an easy to implement and
+elegant solution that gets the job done. Therefore, it is worth to have this
+technique in your programming toolbox.
 
 Classical examples of recursive process in action are the
 [factorial](https://en.wikipedia.org/wiki/Factorial) and the [Fibonacci
@@ -137,7 +138,7 @@ Which can be translated into Julia's:
 ```jl
 s = """
 function recFactorial(n::Int)::Int
-    @assert 0 <= n <= 20 "n must be in range [0-20]"
+    @assert 0 <= n <= 10 "n must be in range [0-10]"
     if n == 0
         return 1
     else
@@ -149,13 +150,13 @@ sc(s)
 ```
 
 In general, a factorial is well defined for positive integers and it grows very
-quickly (n > 20 would produce
-[overflow](https://docs.julialang.org/en/v1/manual/integers-and-floating-point-numbers/#Overflow-behavior),
-to resolve it we could use `BigInt` instead of `Int`) hence the `@assert` line.
-Anyway, per the definition, for `n` equal 0 we return 1 (our base case),
-otherwise we multiply `n` by `recFactorial(n-1)`. Go ahead, follow the execution
-of the program for small inputs like `recFactorial(3)` in your head (similarly
-to `recSum` from @sec:recursion_problem).
+quickly (n > 10 could produce
+[overflow behavior](https://docs.julialang.org/en/v1/manual/integers-and-floating-point-numbers/#Overflow-behavior)
+on some systems, to resolve it we could use `BigInt` instead of `Int`) hence the
+`@assert` line.  Anyway, per the definition, for `n` equal 0 we return 1 (our
+base case), otherwise we multiply `n` by `recFactorial(n-1)`. Go ahead, follow
+the execution of the program for small inputs like `recFactorial(3)` in your
+head (similarly to `recSum` from @sec:recursion_problem).
 
 To get you a better feel for recursion in Julia, here are two other equivalent
 implementations of `recFactorial`.
@@ -163,7 +164,7 @@ implementations of `recFactorial`.
 ```jl
 s = """
 function recFactorialV2(n::Int)::Int
-    @assert 0 <= n <= 20 "n must be in range [0-20]"
+    @assert 0 <= n <= 10 "n must be in range [0-10]"
     return n == 0 ? 1 : n * recFactorialV2(n-1)
 end
 """
@@ -174,7 +175,7 @@ and
 ```jl
 s = """
 function recFactorialV3(n::Int, acc::Int=1)::Int
-    @assert 0 <= n <= 20 "n must be in range [0-20]"
+    @assert 0 <= n <= 10 "n must be in range [0-10]"
     return n == 0 ? acc : recFactorialV3(n-1, n * acc)
 end
 """
@@ -190,7 +191,25 @@ some programming languages, like
 [Haskell](https://en.wikipedia.org/wiki/Haskell) and
 [Scala](https://en.wikipedia.org/wiki/Scala_(programming_language)), that can
 take advantage of this kind of code to produce (internally) an effective
-function implementation.
+function implementation (in Julia probably there is no such guarantee).
+
+Anyway, let's check if the functions work.
+
+```jl
+s = """
+(
+    recFactorial(6),
+    recFactorial(10),
+    recFactorialV2(6),
+    recFactorialV2(10),
+    recFactorialV3(6),
+    recFactorialV3(10)
+)
+"""
+sco(s)
+```
+
+Apparently, they do.
 
 Let's go to the Fibonacci sequence. When I was a student, they said that dinners
 in the student's canteen are like Figonacci numbers, i.e. each dinner is the sum
@@ -243,8 +262,8 @@ like so:
 s = """
 function recFib!(n::Int, lookup::Dict{Int, Int})::Int
     @assert 0 <= n <= 40 "n must be in range [0-40]"
-    @assert(haskey(lookup, 0) && haskey(lookup, 1),
-		"lookup must have base cases")
+    @assert get(lookup, 0, -1) == 0 "require lookup[0] == 0"
+    @assert get(lookup, 1, -1) == 1 "require lookup[1] == 1"
     if !haskey(lookup, n)
         lookup[n] = recFib!(n-2, lookup) + recFib!(n-1, lookup)
     end

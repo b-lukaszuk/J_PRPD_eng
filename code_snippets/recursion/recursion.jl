@@ -21,7 +21,7 @@ recSum([1, 2, 3])
 
 # solution section
 function recFactorial(n::Int)::Int
-    @assert 0 <= n <= 20 "n must be in range [0-20]"
+    @assert 0 <= n <= 10 "n must be in range [0-10]"
     if n == 0
         return 1
     else
@@ -31,23 +31,23 @@ end
 
 # redefinition
 function recFactorialV2(n::Int)::Int
-    @assert 0 <= n <= 20 "n must be in range [0-20]"
+    @assert 0 <= n <= 10 "n must be in range [0-10]"
     return n == 0 ? 1 : n * recFactorialV2(n-1)
 end
 
-# redefinition, tail recursion
+# redefinition, tail recursion (not very useful in Julia)
 function recFactorialV3(n::Int, acc::Int=1)::Int
-    @assert 0 <= n <= 20 "n must be in range [0-20]"
+    @assert 0 <= n <= 10 "n must be in range [0-10]"
     return n == 0 ? acc : recFactorialV3(n-1, n * acc)
 end
 
 (
     recFactorial(6),
-    recFactorial(20),
+    recFactorial(10),
     recFactorialV2(6),
-    recFactorialV2(20),
+    recFactorialV2(10),
     recFactorialV3(6),
-    recFactorialV3(20)
+    recFactorialV3(10)
 )
 
 function recFib(n::Int)::Int
@@ -64,8 +64,8 @@ end
 # more performant definition
 function recFib!(n::Int, lookup::Dict{Int, Int})::Int
     @assert 0 <= n <= 40 "n must be in range [0-40]"
-    @assert(haskey(lookup, 0) && haskey(lookup, 1),
-            "lookup must have base cases")
+    @assert get(lookup, 0, -1) == 0 "require lookup[0] == 0"
+    @assert get(lookup, 1, -1) == 1 "require lookup[1] == 1"
     if !haskey(lookup, n)
         lookup[n] = recFib!(n-2, lookup) + recFib!(n-1, lookup)
     end
