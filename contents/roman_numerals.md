@@ -21,8 +21,9 @@ numerals, e.g. by reading [this Wikipedia's
 entry](https://en.wikipedia.org/wiki/Roman_numerals), and write a two way
 converter, for instance in the form of `getRoman(arabic::Int)::Str` and
 `getArabic(roman::Str)::Int` functions. Below you will find two sets of parallel
-numbers (based on the Wikipedia's page) so that you can test your results (your
-solution should work correctly for the numbers in range [1-3999]).
+numbers (based on the Wikipedia's page) so that you can test your results. Your
+solution should work correctly for the numbers in range [1-3999]. You may assume
+that the input to the functions is always correct.
 
 ```jl
 s = """
