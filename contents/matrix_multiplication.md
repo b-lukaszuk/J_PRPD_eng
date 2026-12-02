@@ -45,7 +45,7 @@ Fun](https://www.mathsisfun.com/algebra/matrix-multiplying.html) or watch a
 and write a function with the following signature
 
 ```
-multiply(m1::Matrix{Int}, m2::Matrix{Int})::Int
+multiply(m1::Matrix{Int}, m2::Matrix{Int})::Matrix{Int}
 ```
 
 that for

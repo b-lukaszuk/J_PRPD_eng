@@ -31,7 +31,7 @@ squeezing less toothpaste (shorter strip) on the toothbrush.
 
 > **_Note:_** $100,000 may not sound like a tone of money today, but if you
 > update it for an annual inflation rate of let's say 3.6% you will get roughly
-> $1,000,000. Example calculations: 100,000*(1.036^65) $\approx$ 996,000,000. In
+> $1,000,000. Example calculations: 100,000*(1.036^65) $\approx$ 996,000. In
 > that case 65 is the number of years between 1960 and 2025, whereas 1.036 is
 > how much more money you must spend every year on the same product due to the
 > assumed inflation). We will deal with similar calculations in
@@ -141,7 +141,8 @@ sco(s)
 
 > **_Note:_** `Cylinder.(1:5, 5)` creates a vector of `Cylinder`s with different
 > radii (1:5) and the same height (5). Moreover, we multiplied (`.*`) the
-> obtained vector of ratios by 100 in order to obtain the change expressed in %.
+> obtained vector of ratios by 100 in order to obtain the change expressed in
+> the percentage of the original amount.
 
 The data demonstrates that the smaller the initial hole the greater the increase
 in our toothpaste consumption and therefore the expected sales growth (here in
