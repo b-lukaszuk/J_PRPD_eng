@@ -169,12 +169,13 @@ function getMonthData(yr::Int, month::Int)::Tuple{Int, Int}
     @assert 1 <= yr <= 4000 "yr not in range [1-4000]"
     @assert 1 <= month <= 12 "month not in range [1-12]"
     curDay::Int = FIRST_DAY_REF_YEAR
-    start::Int = yr <= REF_YEAR ? REF_YEAR-1 : REF_YEAR+1
-    step::Int = yr <= REF_YEAR ? -1 : 1
+    startYr::Int = yr <= REF_YEAR ? REF_YEAR-1 : REF_YEAR
+    stepYr::Int = yr <= REF_YEAR ? -1 : 1
+    endYr::Int = yr <= REF_YEAR ? yr : (yr-1)
     yrShift::Int = 0
-    for y in start:step:yr
+    for y in startYr:stepYr:endYr
         yrShift = isLeap(y) ? SHIFT_YR_LEAP : SHIFT_YR
-        curDay = getShiftedDay(curDay,  yrShift * step)
+        curDay = getShiftedDay(curDay,  yrShift * stepYr)
     end
     return getMonthData(curDay, month, isLeap(yr))
 end

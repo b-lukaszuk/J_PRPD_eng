@@ -232,7 +232,7 @@ function getFmtMonth(fstDayMonth::Int, nDaysMonth::Int,
     days::Vec{Str} = string.(getPaddedDays(nDaysMonth, fstDayMonth))
     days = replace(days, "0" => " ")
     m::Matrix{Str} = vec2matrix(
-        days, Int(length(days)/daysPerWeek), DAYS_PER_WEEK, true)
+        days, Int(length(days)/DAYS_PER_WEEK), DAYS_PER_WEEK, true)
     fmtDay(day) = lpad(day, 2)
     fmtRow(row) = join(map(fmtDay, row), " ")
     result::Str = ""
@@ -366,12 +366,13 @@ function getMonthData(yr::Int, month::Int)::Tuple{Int, Int}
     @assert 1 <= yr <= 4000 "yr not in range [1-4000]"
     @assert 1 <= month <= 12 "month not in range [1-12]"
     curDay::Int = FIRST_DAY_REF_YEAR
-    start::Int = (yr <= REF_YEAR) ? REF_YEAR-1 : REF_YEAR+1
-    step::Int = (yr <= REF_YEAR) ? -1 : 1
+    startYr::Int = yr <= REF_YEAR ? REF_YEAR-1 : REF_YEAR
+    stepYr::Int = yr <= REF_YEAR ? -1 : 1
+    endYr::Int = yr <= REF_YEAR ? yr : (yr-1)
     yrShift::Int = 0
-    for y in start:step:yr
+    for y in startYr:stepYr:endYr
         yrShift = isLeap(y) ? SHIFT_YR_LEAP : SHIFT_YR
-        curDay = getShiftedDay(curDay,  yrShift * step)
+        curDay = getShiftedDay(curDay,  yrShift * stepYr)
     end
     return getMonthData(curDay, month, isLeap(yr))
 end
@@ -383,10 +384,11 @@ We begin, by setting a reference point (`curDay`) to be January 1, 2025 (let's
 say that we've got a calendar on a wall in front of us that we can rely on for
 that information). Next, thanks to the for loop (and `getShiftedDay`) we figure
 out on which day of the week a given year (`yr`) starts (we get there year by
-year with `for y in start:step:yr`). Of course, we take into account leap years
-(see `isLeap` from @sec:leap_year_solution) if there are any. Finally
+year with `for y in startYr:stepYr:endYr`). Of course, we take into account leap
+years (see `isLeap` from @sec:leap_year_solution) if there are any. Finally
 (`return`), we use the previously defined `getMonthData` method, to get the
-necessary information (starting day, days in month) for a month we are looking for.
+necessary information (starting day, days in month) for a month we are looking
+for.
 
 All that's left to do is to pack it all into `getCal` wrapper for the ease of
 use.
@@ -399,7 +401,7 @@ function getCal(month::Int, yr::Int)::Str
 end
 
 function getCal(month::Str, yr::Int)::Str
-    m::Int = monthsName2Num[month]
+    m::Int = MONTHS_NAME_2_NUM[month]
     return getCal(m, yr)
 end
 """
