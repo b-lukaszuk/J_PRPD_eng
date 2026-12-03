@@ -189,8 +189,8 @@ to drop.
 
 ### Conclusions
 
-In summary, we see that increasing the radius of the hole in a toothpaste is an
-effective strategy to increase the sales of our product. However, we should
-restrain ourselves and not overdo it, since if the customers notice they could
-squeeze shorter toothpaste strips which may undermine our efforts (or even
+In summary, we see that increasing the radius of the hole in a toothpaste might
+be an effective strategy to increase the sales of our product. However, we
+should restrain ourselves and not overdo it, since if the customers notice they
+could squeeze shorter toothpaste strips which may undermine our efforts (or even
 backfire on us).
