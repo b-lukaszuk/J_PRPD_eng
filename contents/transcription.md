@@ -91,27 +91,11 @@ Let's inspect the data by using
 
 ```jl
 s = """
-# getCounts is defined/explained at
-# https://b-lukaszuk.github.io/RJ_BS_eng/statistics_prob_theor_practice.html
-function getCounts(v::Vector{T})::Dict{T,Int} where T
-    counts::Dict{T,Int} = Dict()
-    for elt in v
-        counts[elt] = get(counts, elt, 0) + 1
-    end
-    return counts
-end
-
-# split(string, "") - splits string into single characters
-getCounts(split(dna, "")) # listing all characters
-"""
-sco(s)
-```
-
-and
-
-```jl
-s = """
 dna[1:75] # sneak peak
+
+# you may also use getCounts defined/explained at
+# https://b-lukaszuk.github.io/RJ_BS_eng/statistics_prob_theor_practice.html
+# getCounts(split(dna, "")) # listing all characters
 """
 replace(sco(s), Regex("\ncggtcccac") => "\\\\ncggtcccac")
 ```
