@@ -86,8 +86,8 @@ sc(s)
 ```
 
 The first function (`getSumOfPairs`) creates pairs of values based on the
-previous row (`prevRow`). It returns a vector of tuples of `(a, b)` that are the
-elements from the zipped vectors, e.g.
+previous row (`prevRow`). For that it takes a vector of tuples of `(a, b)` that
+are the elements from the zipped vectors, e.g.
 
 ```jl
 s = """
