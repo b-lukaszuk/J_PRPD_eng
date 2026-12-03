@@ -43,7 +43,7 @@ function isBaseN(num::Char, n::Int)::Bool
 end
 
 function isBaseN(num::Str, n::Int)::Bool
-    return isBaseN.(collect(num), n) |> all
+    return isempty(num) ? false : isBaseN.(collect(num), n) |> all
 end
 
 # returns (carried num, running num)
