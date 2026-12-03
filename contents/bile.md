@@ -29,8 +29,8 @@ liver produces [bile](https://en.wikipedia.org/wiki/Bile) that is stored in the
 gallbladder and released to the duodenum (part of the small intestine). As far
 as I remember my biology classes bile facilitates digestion by breaking large
 lipid (fat) droplets into smaller ones. Thanks to that it increases the total
-surface area in contact with digestive enzymes (lipases). So much for the
-theory, but I always wondered if that is true.
+surface area of lipids in contact with the digestive enzymes (lipases). So much
+for the theory, but I always wondered if that is true.
 
 Use Julia to demonstrate that the total surface area of a few small lipid
 droplets is actually greater than the surface area of a one big droplet. Of
@@ -142,6 +142,7 @@ do is to translate it into Julia code.
 ```jl
 s = """
 function getSphere(volume::Flt)::Sphere
+    @assert volume > 0 "volume must be > 0"
     # cbrt - fn that calculates cube root of a number
     radius::Flt = cbrt(volume / (4/3) / pi)
     return Sphere(radius)

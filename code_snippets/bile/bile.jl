@@ -28,6 +28,7 @@ Sym.symbolic_linear_solve(fraction * p * r3 ~ v, r3) # may take a moment
 
 # formula equivalent to the one returned by the solver above
 function getSphere(volume::Flt)::Sphere
+    @assert volume > 0 "volume must be > 0"
     # cbrt - fn that calculates cube root of a number
     radius::Flt = cbrt(volume / (4/3) / pi)
     return Sphere(radius)
