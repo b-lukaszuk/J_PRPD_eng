@@ -284,10 +284,16 @@ function justifyLine(line::Str, lastLine::Bool=false,
 end</code></pre>
 <p>Let’s briefly discuss some of the more interesting parts of the code snippet. We start by determining how many spaces between the words there are (<code>nSpacesBtwnWords</code>) and how many spaces in total we need in order to reach our <code>targetLineLen</code> (<code>nSpacesTotal</code>). In the perfect world, <code>nSpacesTotal</code> should divide by <code>nSpacesBtwnWords</code> evenly (<code>spaceBtwnWordsLen</code> should be an integer). To help that happen we use <code>div</code> (it drops the fractional part). Moreover, we also account for the possible extra spaces needed (<code>nExtraSpaces</code>, when the dropped fractional part was greater than 0). Once we got it, we get a vector of regular spaces between the words and place it in <code>spaces</code>. Then, we draw random indices (<code>inds</code>) from <code>spaces</code> to which we will add a single extra space (<code>PAD</code>). Notice that <code>spaces[inds] .= PAD</code> would replace every element of <code>spaces</code> (indicated by <code>inds</code>) with <code>PAD</code>. Instead, <code>spaces[inds] .*= PAD</code> will take every element and update it (<code>*=</code>) with <code>PAD</code>, which in this case means just appending (<code>*</code>) <code>PAD</code> (a string) to the string that was previously in an element of <code>spaces</code>. Finally, we intercalate <code>words</code> in a <code>line</code> with <code>spaces</code> (regular and extra), which we <code>return</code>. And voila, all that’s left to do is to justify every line</p>
 <pre><code>function getJustifiedLines(txt::Str,
-                           targetLineLen::Int=MAX_LINE_LEN)::Vec{Str}
+    targetLineLen::Int=MAX_LINE_LEN)::Vec{Str}
+
     lines::Vec{Str} = getLines(txt, targetLineLen)
-    return map(line -&gt; justifyLine(
-        line, line == lines[end], targetLineLen), lines)
+    len::Int = length(lines) # needed for last line detection
+    result::Vec{Str} = fill(&quot;&quot;, len)
+    for (i, line) in enumerate(lines)
+        result[i] = justifyLine(line, i == len, targetLineLen)
+    end
+    return result
+
 end</code></pre>
 <p>and test it out (<code>getJustifiedLines(lorem) |&gt; printLines</code>).</p>
 <p>As for the double column justified layout, it’s pretty straightforward. We’ll get a single justified column (that is roughly half the width of <code>MAX_LINE_LEN</code>), split it approximately in half and glue together lines from adjacent columns. Let’s get into it.</p>
@@ -305,7 +311,7 @@ end
 
 function getDoubleColumn(txt::Str,
                          targetLineLen::Int=MAX_LINE_LEN)::Vec{Str}
-    @assert 19 &lt; targetLineLen &lt; 31 &quot;targetLineLen must be in range [20-30]&quot;
+    @assert 19 &lt; targetLineLen &lt; 61 &quot;targetLineLen must be in range [20-60]&quot;
     lines::Vec{Str} = getJustifiedLines(
         txt, div(targetLineLen, 2) - div(length(COL_SEP), 2)) # 2 - nCols
     midPoint::Int = ceil(Int, length(lines)/2)

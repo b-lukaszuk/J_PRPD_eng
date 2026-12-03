@@ -229,7 +229,7 @@ end</code></pre>
 getRatios(Cylinder.(1:5, 5), 1, 0) .* 100</code></pre>
 <pre class="output"><code>[400.0, 225.0, 178.0, 156.0, 144.0]</code></pre>
 <blockquote>
-<p><strong><em>Note:</em></strong> <code>Cylinder.(1:5, 5)</code> creates a vector of <code>Cylinder</code>s with different radii (1:5) and the same height (5). Moreover, we multiplied (<code>.*</code>) the obtained vector of ratios by 100 in order to obtain the change expressed in %.</p>
+<p><strong><em>Note:</em></strong> <code>Cylinder.(1:5, 5)</code> creates a vector of <code>Cylinder</code>s with different radii (1:5) and the same height (5). Moreover, we multiplied (<code>.*</code>) the obtained vector of ratios by 100 in order to obtain the change expressed in the percentage of the original amount.</p>
 </blockquote>
 <p>The data demonstrates that the smaller the initial hole the greater the increase in our toothpaste consumption and therefore the expected sales growth (here in the range of +300% to +44%).</p>
 <h3 data-number="5.2.2" id="scenario-2"><span class="header-section-number">5.2.2</span> Scenario 2</h3>
@@ -247,7 +247,7 @@ getRatios(Cylinder.(1:5, 5), 1, -2) .* 100</code></pre>
 <pre class="output"><code>[240.0, 135.0, 107.0, 94.0, 86.0]</code></pre>
 <p>This time the result is inconclusive, because in the two last cases the customers actually use less of our product, and therefore the sales are expected to drop.</p>
 <h3 data-number="5.2.4" id="conclusions"><span class="header-section-number">5.2.4</span> Conclusions</h3>
-<p>In summary, we see that increasing the radius of the hole in a toothpaste is an effective strategy to increase the sales of our product. However, we should restrain ourselves and not overdo it, since if the customers notice they could squeeze shorter toothpaste strips which may undermine our efforts (or even backfire on us).</p>
+<p>In summary, we see that increasing the radius of the hole in a toothpaste might be an effective strategy to increase the sales of our product. However, we should restrain ourselves and not overdo it, since if the customers notice they could squeeze shorter toothpaste strips which may undermine our efforts (or even backfire on us).</p>
 
 
 <div class="bottom-nav">

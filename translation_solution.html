@@ -188,12 +188,17 @@ Mousetrap.bind('l', click_next);
 filePath = &quot;./code_snippets/translation/mrna_seq.txt&quot;
 filesize(filePath)</code></pre>
 <p>333</p>
-<p>OK, it’s less than 1 KiB. Let’s read it and get a preview of the data.</p>
+<p>OK, it’s less than 1 KiB. Let’s read it.</p>
 <pre class="language-julia"><code>mRna = open(filePath) do file
     read(file, Str)
-end
-mRna[1:60]</code></pre>
-<p>auggcccuguggaugcgccuccugccccugcuggcgcugcuggcccucuggggaccugac</p>
+end</code></pre>
+<p>Now, time to inspect the data with</p>
+<pre class="language-julia"><code>mRna[1:75] # sneak peak
+
+# you may also use getCounts defined/explained at
+# https://b-lukaszuk.github.io/RJ_BS_eng/statistics_prob_theor_practice.html
+# getCounts(split(mRna, &quot;&quot;)) # listing all characters</code></pre>
+<p>auggcccuguggaugcgccuccugccccugcuggcgcugcuggcccucuggggaccugacccagccgcagccuuu</p>
 <p>It looks good, no spaces between the letters, no newline (<code>\n</code>) characters (we removed them previously in Section <a href="./transcription_solution.html#sec:transcription_solution">35.2</a>).</p>
 <p>The only issue with <code>mRna</code> is that <code>codon2aa</code> dictionary contains the codons (keys) in uppercase letters. All we need to do is to uppercase the letters in <code>mRna</code> using Julia’s function of the same name.</p>
 <pre class="language-julia"><code>mRna = uppercase(mRna)
@@ -210,7 +215,8 @@ function getAA(codon::Str,
 end</code></pre>
 <p>The function is rather simple. It accepts a codon (like <code>"AUG"</code>), next it translates a codon to an amino acid (abbreviated with 3 letters) using the previously defined <code>codon2aa</code> dictionary. Then the 3-letter abbreviation is coded with a single letter recommended by IUPAC (using <code>aa2iupac</code> dictionary). If at any point no translation was found <code>"?"</code> is returned.</p>
 <p>Now, time for translation.</p>
-<pre class="language-julia"><code>function translate(mRnaSeq::Str)::Str
+<pre class="language-julia"><code>function translate(mRnaSeq::Str, startCodon::Str=&quot;AUG&quot;)::Str
+    @assert startswith(mRnaSeq, startCodon) &quot;$startCodon must be 1-st codon&quot;
     len::Int = length(mRnaSeq)
     @assert len % 3 == 0 &quot;the number of bases must be a multiple of 3&quot;
     aas::Vec{Str} = fill(&quot;&quot;, Int(len/3))
@@ -220,6 +226,7 @@ end</code></pre>
         aaInd += 1
         codon = mRnaSeq[i:(i+2)]
         aa = getAA(codon)
+        # if block could be replaced with: aa == &quot;Stop&quot; &amp;&amp; break
         if aa == &quot;Stop&quot;
             break
         end
@@ -236,7 +243,8 @@ protein == expectedAAseq</code></pre>
 <p>The above (<code>translate</code>) is not the only possible solution. For instance, if you are a fan of <a href="https://en.wikipedia.org/wiki/Functional_programming">functional programming</a> paradigm you may try something like.</p>
 <pre class="language-julia"><code>import Base.Iterators.takewhile as takewhile
 
-function translate2(mRnaSeq::Str)::Str
+function translate2(mRnaSeq::Str, startCodon::Str=&quot;AUG&quot;)::Str
+    @assert startswith(mRnaSeq, startCodon) &quot;$startCodon must be 1-st codon&quot;
     len::Int = length(mRnaSeq)
     @assert len % 3 == 0 &quot;the number of bases is not a multiple of 3&quot;
     ranges::Vec{UnitRange{Int}} = map(:, 1:3:len, 3:3:len)
@@ -248,7 +256,7 @@ end</code></pre>
 <pre class="language-julia"><code>protein2 = translate2(mRna)
 expectedAAseq == protein2</code></pre>
 <p>true</p>
-<p>Works as expected. The functional solution (<code>translate2</code>) often has fewer lines of code (8 vs 17 for <code>translate2</code> and <code>translate</code>, respectively). It also consists of a series of consecutive logical steps, which is quite nice. However, for a beginner (or someone that doesn’t know this paradigm well) it appears more enigmatic (and therefore off-putting). Moreover, in general it is expected to be a bit slower than the more imperative for loop version (<code>translate</code>). This should be evident with long sequences [try <code>BenchmarkTools.@benchmark translate($mRna^20)</code> vs <code>BenchmarkTools.@benchmark translate2($mRna^20)</code> in the REPL (type it after <code>julia&gt;</code> prompt)].</p>
+<p>Works as expected. The functional solution (<code>translate2</code>) often has fewer lines of code (9 vs 19 for <code>translate2</code> and <code>translate</code>, respectively). It also consists of a series of consecutive logical steps, which is quite nice. However, for a beginner (or someone that doesn’t know this paradigm well) it appears more enigmatic (and therefore off-putting). Moreover, in general it is expected to be a bit slower than the more imperative for loop version (<code>translate</code>). This should be evident with long sequences [try <code>BenchmarkTools.@benchmark translate($mRna^20)</code> vs <code>BenchmarkTools.@benchmark translate2($mRna^20)</code> in the REPL (type it after <code>julia&gt;</code> prompt)].</p>
 <blockquote>
 <p>Note. <code>$</code> (see above) is an interpolation of global variable recommended <a href="https://juliaci.github.io/BenchmarkTools.jl/stable/">by the package</a>. On the other hand, <code>^</code>, (again see above) replicates a string <code>n</code> times, e.g. <code>"ab" ^ 3</code> = <code>"ababab"</code>. Interestingly, although <code>translate(mRna^20)</code> and <code>translate2(mRna^20)</code> receive a strand of RNA 20 times longer than <code>mRna</code> they still return the same amino acid sequence as before. Test yourself and explain why. This will also help you realize why <code>translate2</code> is slower than its counterpart in this particular case.</p>
 </blockquote>

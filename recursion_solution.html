@@ -196,25 +196,36 @@ n! = \left\{
 \]</span></p>
 <p>Which can be translated into Julia’s:</p>
 <pre class="language-julia"><code>function recFactorial(n::Int)::Int
-    @assert 0 &lt;= n &lt;= 20 &quot;n must be in range [0-20]&quot;
+    @assert 0 &lt;= n &lt;= 10 &quot;n must be in range [0-10]&quot;
     if n == 0
         return 1
     else
         return n * recFactorial(n-1)
     end
 end</code></pre>
-<p>In general, a factorial is well defined for positive integers and it grows very quickly (n &gt; 20 would produce <a href="https://docs.julialang.org/en/v1/manual/integers-and-floating-point-numbers/#Overflow-behavior">overflow</a>, to resolve it we could use <code>BigInt</code> instead of <code>Int</code>) hence the <code>@assert</code> line. Anyway, per the definition, for <code>n</code> equal 0 we return 1 (our base case), otherwise we multiply <code>n</code> by <code>recFactorial(n-1)</code>. Go ahead, follow the execution of the program for small inputs like <code>recFactorial(3)</code> in your head (similarly to <code>recSum</code> from Section <a href="./recursion_problem.html#sec:recursion_problem">10.1</a>).</p>
+<p>In general, a factorial is well defined for positive integers and it grows very quickly (n &gt; 10 could produce <a href="https://docs.julialang.org/en/v1/manual/integers-and-floating-point-numbers/#Overflow-behavior">overflow behavior</a> on some systems, to resolve it we could use <code>BigInt</code> instead of <code>Int</code>) hence the <code>@assert</code> line. Anyway, per the definition, for <code>n</code> equal 0 we return 1 (our base case), otherwise we multiply <code>n</code> by <code>recFactorial(n-1)</code>. Go ahead, follow the execution of the program for small inputs like <code>recFactorial(3)</code> in your head (similarly to <code>recSum</code> from Section <a href="./recursion_problem.html#sec:recursion_problem">10.1</a>).</p>
 <p>To get you a better feel for recursion in Julia, here are two other equivalent implementations of <code>recFactorial</code>.</p>
 <pre class="language-julia"><code>function recFactorialV2(n::Int)::Int
-    @assert 0 &lt;= n &lt;= 20 &quot;n must be in range [0-20]&quot;
+    @assert 0 &lt;= n &lt;= 10 &quot;n must be in range [0-10]&quot;
     return n == 0 ? 1 : n * recFactorialV2(n-1)
 end</code></pre>
 <p>and</p>
 <pre class="language-julia"><code>function recFactorialV3(n::Int, acc::Int=1)::Int
-    @assert 0 &lt;= n &lt;= 20 &quot;n must be in range [0-20]&quot;
+    @assert 0 &lt;= n &lt;= 10 &quot;n must be in range [0-10]&quot;
     return n == 0 ? acc : recFactorialV3(n-1, n * acc)
 end</code></pre>
-<p>The second version (<code>recFactorialV2</code>) uses <a href="https://docs.julialang.org/en/v1/base/base/#?:">ternary operator</a> instead of more verbose <code>if-else</code> statements. The third version (<code>recFactorialV3</code>) relies on a so called accumulator (<code>acc</code>) that stores the result of a previous calculation (if any). <code>recFactorialV3</code> is a tail-recursive function that is recommended in some programming languages, like <a href="https://en.wikipedia.org/wiki/Haskell">Haskell</a> and <a href="https://en.wikipedia.org/wiki/Scala_(programming_language)">Scala</a>, that can take advantage of this kind of code to produce (internally) an effective function implementation.</p>
+<p>The second version (<code>recFactorialV2</code>) uses <a href="https://docs.julialang.org/en/v1/base/base/#?:">ternary operator</a> instead of more verbose <code>if-else</code> statements. The third version (<code>recFactorialV3</code>) relies on a so called accumulator (<code>acc</code>) that stores the result of a previous calculation (if any). <code>recFactorialV3</code> is a tail-recursive function that is recommended in some programming languages, like <a href="https://en.wikipedia.org/wiki/Haskell">Haskell</a> and <a href="https://en.wikipedia.org/wiki/Scala_(programming_language)">Scala</a>, that can take advantage of this kind of code to produce (internally) an effective function implementation (in Julia probably there is no such guarantee).</p>
+<p>Anyway, let’s check if the functions work.</p>
+<pre class="language-julia"><code>(
+    recFactorial(6),
+    recFactorial(10),
+    recFactorialV2(6),
+    recFactorialV2(10),
+    recFactorialV3(6),
+    recFactorialV3(10)
+)</code></pre>
+<pre class="output"><code>(720, 3628800, 720, 3628800, 720, 3628800)</code></pre>
+<p>Apparently, they do.</p>
 <p>Let’s go to the Fibonacci sequence. When I was a student, they said that dinners in the student’s canteen are like Figonacci numbers, i.e. each dinner is the sum of the two previous ones. To put it more mathematically, we get</p>
 <p><span class="math display">\[
 \begin{align*}
@@ -245,8 +256,8 @@ recFib(10)</code></pre>
 <p>Therefore we may improve our last function by using lookup tables/dictionaries like so:</p>
 <pre class="language-julia"><code>function recFib!(n::Int, lookup::Dict{Int, Int})::Int
     @assert 0 &lt;= n &lt;= 40 &quot;n must be in range [0-40]&quot;
-    @assert(haskey(lookup, 0) &amp;&amp; haskey(lookup, 1),
-        &quot;lookup must have base cases&quot;)
+    @assert get(lookup, 0, -1) == 0 &quot;require lookup[0] == 0&quot;
+    @assert get(lookup, 1, -1) == 1 &quot;require lookup[1] == 1&quot;
     if !haskey(lookup, n)
         lookup[n] = recFib!(n-2, lookup) + recFib!(n-1, lookup)
     end

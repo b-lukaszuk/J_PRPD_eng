@@ -353,36 +353,35 @@ end</code></pre>
 ]</code></pre>
 <p>The above <code>fmtMoney</code> is a five line regex equivalent of the fifteen lines long <code>getFormattedMoney</code> from Section <a href="./compound_interest_problem.html#sec:compound_interest_problem_q4">31.1.4</a>. Likely, it could be shortened even more by applying <a href="https://en.wikipedia.org/wiki/Regular_expression#Assertions">lookahead assertions</a> (we didn’t use them, since they had not been discussed in Section <a href="./regex_problem.html#sec:regex_problem_intro">27.1.1</a>).</p>
 <p>Now, let’s go one step further and try to format also decimals. For that, we’ll split a number into dollars (integers) and cents (two digits after comma, rounded if necessary).</p>
-<pre><code>function getDollarsCents(money::Flt)::Tuple{Int, Int}
-    @assert money &gt;= 0 &quot;money must be &gt;= 0&quot;
-    integralPart::Int = floor(Int, money)
-    decimalPart::Flt = money % 1
-    return (integralPart, round(Int, decimalPart*100))
-end</code></pre>
-<p>Once we got it, we will use <code>fmtMoney(n::Int)::Str</code> to format the dollars to which we’ll append the cents:</p>
 <pre><code>function fmtMoney(n::Flt)::Str
     @assert n &gt;= 0 &quot;n must be &gt;= 0&quot;
-    dollars::Int, cents::Int = getDollarsCents(n)
-    result::Str = fmtMoney(dollars)
-    return string(result, &quot;.&quot;, cents)
+    n::Flt = round(n, digits=2) # Flt is passed as a copy
+    dollars::Int = floor(Int, n)
+    cents::Int = round(Int, (n % 1) * 100)
+    formattedDollars::Str = fmtMoney(dollars)
+    formattedCents::Str = lpad(cents, 2, &quot;0&quot;)
+    return string(formattedDollars, &quot;.&quot;, formattedCents)
 end</code></pre>
 <p>Time to test it out:</p>
-<pre><code>nums = [0, 0.1, 1, 1.2, 12., 12.34, 123.456,
-    1234, 12345, 12345.67, 123456.7, 1234567.89]
+<pre><code>nums = [0, 0.01, 0.1, 1, 1.2, 12., 12.34, 123.456, 123.997, 1234, 12345,
+        12345.67, 123456.7, 123456.08, 1234567.89]
 
 fmtMoney.(nums) .* &quot; USD&quot;</code></pre>
 <pre><code>[
-    &quot;0.0 USD&quot;,
+    &quot;0.00 USD&quot;,
+    &quot;0.01 USD&quot;,
     &quot;0.10 USD&quot;,
-    &quot;1.0 USD&quot;,
+    &quot;1.00 USD&quot;,
     &quot;1.20 USD&quot;,
-    &quot;12.0 USD&quot;,
+    &quot;12.00 USD&quot;,
     &quot;12.34 USD&quot;,
     &quot;123.46 USD&quot;,
-    &quot;1,234.0 USD&quot;,
-    &quot;12,345.0 USD&quot;,
+    &quot;124.00 USD&quot;,
+    &quot;1,234.00 USD&quot;,
+    &quot;12,345.00 USD&quot;,
     &quot;12,345.67 USD&quot;,
     &quot;123,456.70 USD&quot;,
+    &quot;123,456.08 USD&quot;,
     &quot;1,234,567.89 USD&quot;
 ]</code></pre>
 <p>Looks like we finished the job. Regular expressions are worth learning even at a relatively basic level. Sometimes they can really speed things up or reduce the amount of code.</p>

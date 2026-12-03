@@ -276,7 +276,7 @@ function getFmtMonth(fstDayMonth::Int, nDaysMonth::Int,
     days::Vec{Str} = string.(getPaddedDays(nDaysMonth, fstDayMonth))
     days = replace(days, &quot;0&quot; =&gt; &quot; &quot;)
     m::Matrix{Str} = vec2matrix(
-        days, Int(length(days)/daysPerWeek), DAYS_PER_WEEK, true)
+        days, Int(length(days)/DAYS_PER_WEEK), DAYS_PER_WEEK, true)
     fmtDay(day) = lpad(day, 2)
     fmtRow(row) = join(map(fmtDay, row), &quot; &quot;)
     result::Str = &quot;&quot;
@@ -343,16 +343,17 @@ function getMonthData(yr::Int, month::Int)::Tuple{Int, Int}
     @assert 1 &lt;= yr &lt;= 4000 &quot;yr not in range [1-4000]&quot;
     @assert 1 &lt;= month &lt;= 12 &quot;month not in range [1-12]&quot;
     curDay::Int = FIRST_DAY_REF_YEAR
-    start::Int = (yr &lt;= REF_YEAR) ? REF_YEAR-1 : REF_YEAR+1
-    step::Int = (yr &lt;= REF_YEAR) ? -1 : 1
+    startYr::Int = yr &lt;= REF_YEAR ? REF_YEAR-1 : REF_YEAR
+    stepYr::Int = yr &lt;= REF_YEAR ? -1 : 1
+    endYr::Int = yr &lt;= REF_YEAR ? yr : (yr-1)
     yrShift::Int = 0
-    for y in start:step:yr
+    for y in startYr:stepYr:endYr
         yrShift = isLeap(y) ? SHIFT_YR_LEAP : SHIFT_YR
-        curDay = getShiftedDay(curDay,  yrShift * step)
+        curDay = getShiftedDay(curDay,  yrShift * stepYr)
     end
     return getMonthData(curDay, month, isLeap(yr))
 end</code></pre>
-<p>We begin, by setting a reference point (<code>curDay</code>) to be January 1, 2025 (let’s say that we’ve got a calendar on a wall in front of us that we can rely on for that information). Next, thanks to the for loop (and <code>getShiftedDay</code>) we figure out on which day of the week a given year (<code>yr</code>) starts (we get there year by year with <code>for y in start:step:yr</code>). Of course, we take into account leap years (see <code>isLeap</code> from Section <a href="./leap_year_solution.html#sec:leap_year_solution">7.2</a>) if there are any. Finally (<code>return</code>), we use the previously defined <code>getMonthData</code> method, to get the necessary information (starting day, days in month) for a month we are looking for.</p>
+<p>We begin, by setting a reference point (<code>curDay</code>) to be January 1, 2025 (let’s say that we’ve got a calendar on a wall in front of us that we can rely on for that information). Next, thanks to the for loop (and <code>getShiftedDay</code>) we figure out on which day of the week a given year (<code>yr</code>) starts (we get there year by year with <code>for y in startYr:stepYr:endYr</code>). Of course, we take into account leap years (see <code>isLeap</code> from Section <a href="./leap_year_solution.html#sec:leap_year_solution">7.2</a>) if there are any. Finally (<code>return</code>), we use the previously defined <code>getMonthData</code> method, to get the necessary information (starting day, days in month) for a month we are looking for.</p>
 <p>All that’s left to do is to pack it all into <code>getCal</code> wrapper for the ease of use.</p>
 <pre class="language-julia"><code>function getCal(month::Int, yr::Int)::Str
     # ... - unpacks tuple into separate values
@@ -360,7 +361,7 @@ end</code></pre>
 end
 
 function getCal(month::Str, yr::Int)::Str
-    m::Int = monthsName2Num[month]
+    m::Int = MONTHS_NAME_2_NUM[month]
     return getCal(m, yr)
 end</code></pre>
 <p>Time for the first swing.</p>

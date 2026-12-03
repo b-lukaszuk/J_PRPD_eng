@@ -228,7 +228,7 @@ eachmatch(r&quot;John Smith&quot;, txt) |&gt; getAllMatches</code></pre>
 <pre class="language-julia"><code>eachmatch(r&quot;[0-9][0-9][0-9][0-9]&quot;, txt) |&gt; getAllMatches</code></pre>
 <pre class="output"><code>[&quot;2000&quot;, &quot;1989&quot;, &quot;1517&quot;, &quot;1492&quot;, &quot;1410&quot;, &quot;1918&quot;, &quot;1969&quot;, &quot;1776&quot;, &quot;2001&quot;]</code></pre>
 <p>This returned all 4-digit sets in the order they appear in the text (left to right, top to bottom).</p>
-<p>In the regex (<code>r"..."</code>), the <code>[...]</code> is a positive character class that matches any of the enclosed characters. Therefore, <code>[0123456789]</code> would mean match any character used to represent a digit (<code>0</code> or <code>1</code> or <code>2</code> or …). In general the contents of a positive character class are interpreted literally with the exception of <code>\</code>, <code>^</code> at the beginning, and <code>-</code> between two characters. In the last case, the hyphen (<code>-</code>) means any character within a range. Typically its used in the following configurations: <code>[0-9]</code>, <code>[a-z]</code>, <code>[A-Z]</code>, <code>[A-z]</code>, or <code>[A-z0-9]</code>. The range is likely determined based on the underlying codes (e.g. like <a href="https://en.wikipedia.org/wiki/ASCII">ASCII</a>). Therefore, if you want to match any letter (capital or small) the regex must be written as <code>[A-z]</code> and not <code>[a-Z]</code>. Anyway, in our case a regex of the form <code>r"[0-9][0-9][0-9][0-9]"</code>) means match a digit (<code>[0-9]</code>) followed by a digit (<code>[0-9]</code>), followed by a digit (<code>[0-9]</code>), followed by a digit (<code>[0-9]</code>) (exactly 4 digits in a row).</p>
+<p>In the regex (<code>r"..."</code>), the <code>[...]</code> is a positive character class that matches any of the enclosed characters. Therefore, <code>[0123456789]</code> would mean match any character used to represent a digit (<code>0</code> or <code>1</code> or <code>2</code> or …). In general the contents of a positive character class are interpreted literally with the exception of <code>\</code>, <code>^</code> at the beginning, and <code>-</code> between two characters. In the last case, the hyphen (<code>-</code>) means any character within a range. Typically its used in the following configurations: <code>[0-9]</code>, <code>[a-z]</code>, <code>[A-Z]</code>, <code>[A-Za-z]</code>, or <code>[A-Za-z0-9]</code>. The range is likely determined based on the underlying codes (e.g. like <a href="https://en.wikipedia.org/wiki/ASCII">ASCII</a>). Therefore, if you want to match any letter (capital or small) the regex must be written as <code>[A-z]</code> and not <code>[a-Z]</code>. Anyway, in our case a regex of the form <code>r"[0-9][0-9][0-9][0-9]"</code>) means match a digit (<code>[0-9]</code>) followed by a digit (<code>[0-9]</code>), followed by a digit (<code>[0-9]</code>), followed by a digit (<code>[0-9]</code>) (exactly 4 digits in a row).</p>
 <p>Interestingly, we could save ourselves even more typing by using other meta-characters for this problem, i.e.</p>
 <pre class="language-julia"><code>eachmatch(r&quot;[0-9]{4}&quot;, txt) |&gt; getAllMatches</code></pre>
 <pre class="output"><code>[&quot;2000&quot;, &quot;1989&quot;, &quot;1517&quot;, &quot;1492&quot;, &quot;1410&quot;, &quot;1918&quot;, &quot;1969&quot;, &quot;1776&quot;, &quot;2001&quot;]</code></pre>
@@ -316,7 +316,9 @@ sum</code></pre>
 <p>And voila, we’re done. Notice, however, that the regex isn’t perfect. For example, it doesn’t handle correctly the amounts of money that contain floating point values (or negative quotas). If that were the requirement, we would have to improve upon it.</p>
 <h4 data-number="27.1.1.3" id="example-3"><span class="header-section-number">27.1.1.3</span> Example 3</h4>
 <p>This time we got a few random telephone numbers.</p>
-<pre class="language-julia"><code>Rnd.seed!(9)
+<pre class="language-julia"><code>import Random as Rnd
+
+Rnd.seed!(9)
 telNums = [join(Rnd.rand(string.(0:9), 9)) for _ in 1:3]</code></pre>
 <pre class="output"><code>[&quot;304039945&quot;, &quot;545946090&quot;, &quot;818309467&quot;]</code></pre>
 <p>Our task is to convert them into a more readable form, e.g. xxx-xxx-xxx.</p>
@@ -414,8 +416,8 @@ names = [&quot;Jane Johnson&quot;, &quot;Mary Jane Doe&quot;, &quot;Peter Smith&
 <pre><code>nums = [0, 1, 12, 123, 1234, 12345,
     123456, 1234567, 12345678, 123456789]</code></pre>
 <p>Can you modify your program so that it handles the following numbers correctly as well (e.g. <code>12345.678</code> should become “12,345.68 USD”):</p>
-<pre><code>nums = [0, 0.1, 1, 1.2, 12., 12.34, 123.456,
-    1234, 12345, 12345.67, 123456.7, 1234567.89]</code></pre>
+<pre><code>nums = [0, 0.01, 0.1, 1, 1.2, 12., 12.34, 123.456, 123.997, 1234, 12345,
+        12345.67, 123456.7, 123456.08, 1234567.89]</code></pre>
 <p>Well, let’s find out. Good luck.</p>
 
 

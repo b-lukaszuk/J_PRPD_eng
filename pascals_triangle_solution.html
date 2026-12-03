@@ -198,7 +198,7 @@ function getRow(prevRow::Vec{Int})::Vec{Int}
     sumsOfPairs::Vec{Int} = getSumOfPairs(prevRow)
     return [1, sumsOfPairs..., 1]
 end</code></pre>
-<p>The first function (<code>getSumOfPairs</code>) creates pairs of values based on the previous row (<code>prevRow</code>). It returns a vector of tuples of <code>(a, b)</code> that are the elements from the zipped vectors, e.g.</p>
+<p>The first function (<code>getSumOfPairs</code>) creates pairs of values based on the previous row (<code>prevRow</code>). For that it takes a vector of tuples of <code>(a, b)</code> that are the elements from the zipped vectors, e.g.</p>
 <pre class="language-julia"><code>zip([1, 2, 3, 4], [2, 3, 4]) |&gt; collect</code></pre>
 <pre class="output"><code>(1, 2)</code></pre>
 <pre class="output"><code>(2, 3)</code></pre>

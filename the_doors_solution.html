@@ -229,7 +229,7 @@ df
 </tbody>
 </table>
 </div>
-<p>Let’s move to <strong>likelihood</strong> or P(D|H). If the car was behind Door 1, then the host may open either Door 2 or Door 3. Hence, the probability of him opening Door 3 (as he did in the problem description) is 1 out of 2, so 1/2 or 0.5. If the car was behind Door 2, then the host had no other option but to open Door 3 (since Door 1 is the trader’s choice and he doesn’t want to reveal the car behind Door 2). Therefore, in this case the probability is equal to 1 (certain event). If the car were behind Door 3, then there is no way the host would have opened it (since it would have revealed the car and spoiled the game). So, in this case the probability is 0.</p>
+<p>Let’s move to <strong>likelihood</strong> or P(D|H). If the car was behind Door 1, then the host may open either Door 2 or Door 3 (random choice). Hence, the probability of him opening Door 3 (as he did in the problem description) is 1 out of 2, so 1/2 or 0.5. If the car was behind Door 2, then the host had no other option but to open Door 3 (since Door 1 is the trader’s choice and he doesn’t want to reveal the car behind Door 2). Therefore, in this case the probability is equal to 1 (certain event). If the car were behind Door 3, then there is no way the host would have opened it (since it would have revealed the car and spoiled the game). So, in this case the probability is 0.</p>
 <p>Let’s add this information to the table.</p>
 <pre class="language-julia"><code>df.likelihood = [1//2, 1, 0]
 df

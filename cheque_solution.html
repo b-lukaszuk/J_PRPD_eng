@@ -193,9 +193,9 @@ Mousetrap.bind('l', click_next);
                              17 =&gt; &quot;seventeen&quot;, 18 =&gt; &quot;eighteen&quot;,
                              19 =&gt; &quot;nineteen&quot;)
 
-const TENS = Dict(2 =&gt; &quot;twenty&quot;, 3 =&gt; &quot;thrity&quot;,
+const TENS = Dict(2 =&gt; &quot;twenty&quot;, 3 =&gt; &quot;thirty&quot;,
                   4 =&gt; &quot;forty&quot;, 5 =&gt; &quot;fifty&quot;, 6 =&gt; &quot;sixty&quot;,
-                  7 =&gt; &quot;seventy&quot;, 8 =&gt; &quot;eigthy&quot;, 9 =&gt; &quot;ninety&quot;)</code></pre>
+                  7 =&gt; &quot;seventy&quot;, 8 =&gt; &quot;eighty&quot;, 9 =&gt; &quot;ninety&quot;)</code></pre>
 <blockquote>
 <p>Note. Using <code>const</code> with mutable containers like vectors or dictionaries allows to change their contents later on, e.g., with <code>push!</code>. So the <code>const</code> used here is more like a convention, a signal that we do not plan to change the containers in the future. If we really wanted an immutable container then we should consider a(n) (immutable) tuple. Anyway, some programming languages suggest that <code>const</code> names should be declared using all uppercase characters to make them stand out. Here, I follow this convention.</p>
 </blockquote>
@@ -220,8 +220,8 @@ end</code></pre>
     getEngNumeralUpto99.([79, 83, 95, 99])
 )</code></pre>
 <pre class="output"><code>([&quot;five&quot;, &quot;nine&quot;, &quot;eleven&quot;, &quot;thirteen&quot;, &quot;twenty&quot;, &quot;twenty-one&quot;],
-[&quot;twenty-five&quot;, &quot;thrity-two&quot;, &quot;fifty-eight&quot;, &quot;sixty-four&quot;, &quot;sixty-six&quot;],
-[&quot;seventy-nine&quot;, &quot;eigthy-three&quot;, &quot;ninety-five&quot;, &quot;ninety-nine&quot;])</code></pre>
+[&quot;twenty-five&quot;, &quot;thirty-two&quot;, &quot;fifty-eight&quot;, &quot;sixty-four&quot;, &quot;sixty-six&quot;],
+[&quot;seventy-nine&quot;, &quot;eighty-three&quot;, &quot;ninety-five&quot;, &quot;ninety-nine&quot;])</code></pre>
 <p>Good. It appears we got that one out of our way. Let’s move on to something bigger.</p>
 <pre class="language-julia"><code>function getEngNumeralUpto999(n::Int)::Str
     @assert 1 &lt;= n &lt;= 999 &quot;n must be in range [1-999]&quot;
@@ -277,8 +277,8 @@ end</code></pre>
 [&quot;one hundred and one&quot;, &quot;three hundred and twenty&quot;, &quot;five hundred&quot;],
 [&quot;one thousand, eight hundred&quot;],
 [&quot;ninety-six thousand, seven hundred and seventy-nine&quot;],
-[&quot;one hundred and eigthy thousand&quot;],
-[&quot;eight hundred and eigthy-nine thousand, three hundred and eight&quot;])</code></pre>
+[&quot;one hundred and eighty thousand&quot;],
+[&quot;eight hundred and eighty-nine thousand, three hundred and eight&quot;])</code></pre>
 <p>Mission, completed. We wrote three functions that allow us to write down any number we want in the range [1-999,999]. Still, you could argue that there is some code duplication. If that bothers you, you may try to shorten the solution to something like:</p>
 <pre class="language-julia"><code>function getEngNumeral(n::Int)::Str # uses recursion
     @assert 0 &lt; n &lt; 1e6 &quot;n must be in range (0-1e6)&quot;
@@ -318,8 +318,8 @@ end</code></pre>
 [&quot;one hundred and one&quot;, &quot;three hundred and twenty&quot;, &quot;five hundred&quot;],
 [&quot;one thousand, eight hundred&quot;],
 [&quot;ninety-six thousand, seven hundred and seventy-nine&quot;],
-[&quot;one hundred and eigthy thousand&quot;],
-[&quot;eight hundred and eigthy-nine thousand, three hundred and eight&quot;])</code></pre>
+[&quot;one hundred and eighty thousand&quot;],
+[&quot;eight hundred and eighty-nine thousand, three hundred and eight&quot;])</code></pre>
 
 
 <div class="bottom-nav">

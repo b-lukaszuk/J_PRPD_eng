@@ -360,7 +360,7 @@ formulas[3] |&gt; getAtomsAndNumbers .|&gt; getNumberAtEnd</code></pre>
     atomsMasses::Vec{Flt} = getEltMass.(atoms)
     return sum(atomsMasses .* numbers)
 end</code></pre>
-<p>Here, we used an all-lower-cased name, since eventually we would like to test the performance of our solvers and we don’t want to override <code>getMolMassSimple</code>. Anyway, we proceed in a series of a few logical steps (notice the <code>.</code> symbols that indicate when a function is used on a vector). First we subtract atoms and their numbers (<code>atomsAndNumbers</code>). Then, we use them (<code>atomsAndNumbers</code>) to subtract atoms (<code>atoms</code>) and the number of their occurrences (<code>numbers</code>). Next, we calculate the masses of our atoms (<code>atomsMasses</code>), which we multiply (<code>.*</code>) by the numbers of their occurrences (<code>numbers</code>) and <code>sum</code> it all together.</p>
+<p>Notice, that Julia is a case sensitive programming language, so <code>getMolMassSimple</code> and <code>getmolmasssimple</code> are two different functions. Anyway, here (<code>getmolmasssimple</code>), we used an all-lower-cased name, since eventually we would like to test the performance of our solvers and we don’t want to override <code>getMolMassSimple</code>. Anyway, we proceed in a series of a few logical steps (notice the <code>.</code> symbols that indicate when a function is used on a vector). First we subtract atoms and their numbers (<code>atomsAndNumbers</code>). Then, we use them (<code>atomsAndNumbers</code>) to subtract atoms (<code>atoms</code>) and the number of their occurrences (<code>numbers</code>). Next, we calculate the masses of our atoms (<code>atomsMasses</code>), which we multiply (<code>.*</code>) by the numbers of their occurrences (<code>numbers</code>) and <code>sum</code> it all together.</p>
 <p>Time for a test ride.</p>
 <pre class="language-julia"><code>map(isSameMass, getmolmasssimple.(formulas[1:6]), masses[1:6])</code></pre>
 <pre class="output"><code>Bool[1, 1, 1, 1, 1, 1]</code></pre>
@@ -415,7 +415,7 @@ function getmolmass(formula::Str)::Flt
     grInsMasses::Vec{Flt} = map(getMolMassSimple, groupsInsides)
     return sum(grInsMasses .* groupsMultipliers) + getmolmasssimple(formula)
 end</code></pre>
-<p>Our plan is to subtract the groups with parentheses (if any) from a <code>formula</code> and then to remove them from it (so that only simple part remains). The removal will be done wit the <code>replace(txt, to_find_in_txt_1 =&gt; to_replace_in_txt_1, to_find_in_txt_2 =&gt; to_replace_in_txt_2, ...)</code> syntax. Hence a pair creator (<code>getPair</code>) and the remover (<code>remAll</code> where <code>...</code> unpacks the vector of pairs produced by <code>map</code>).</p>
+<p>Again, remember that <code>getmolmass</code> is a different entity than <code>getMolMass</code>. Still, here (<code>getmolmass</code>) our plan is to subtract the groups with parentheses (if any) from a <code>formula</code> and then to remove them from it (so that only simple part remains). The removal will be done wit the <code>replace(txt, to_find_in_txt_1 =&gt; to_replace_in_txt_1, to_find_in_txt_2 =&gt; to_replace_in_txt_2, ...)</code> syntax. Hence a pair creator (<code>getPair</code>) and the remover (<code>remAll</code> where <code>...</code> unpacks the vector of pairs produced by <code>map</code>).</p>
 <p>Inside <code>getmolmass</code> we:</p>
 <ol type="1">
 <li>extract the groups with brackets (<code>groupFormulas</code>)</li>

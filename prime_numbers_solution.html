@@ -222,7 +222,7 @@ getPrimesV1(100) == primesFromWiki</code></pre>
     @assert upTo &gt; 1 &quot;upTo must be &gt; 1&quot;
     nums::Vec{Int} = 1:upTo |&gt; collect
     isPrimeTests::Vec{Bool} = ones(Bool, upTo)
-    isPrimeTests[1] = false # first prime is: 2
+    isPrimeTests[1] = false # first prime is 2 at index 2
     for num in nums
         if isPrimeTests[num]
             # numMultiples - local variable visible only in for loop

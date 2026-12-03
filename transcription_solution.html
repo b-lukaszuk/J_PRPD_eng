@@ -191,12 +191,17 @@ filesize(filePath)</code></pre>
 <p>Here we defined <code>filePath</code> to our file. Next, we checked its size with <a href="https://docs.julialang.org/en/v1/base/file/#Base.filesize">filesize</a> to see it is equal to 4449 bytes. This is slightly more than 4 kilobytes (KiB). Such a small file can be easily swallowed by <a href="https://docs.julialang.org/en/v1/base/io-network/#Base.read">read</a> (the recommended way below) and returned as a one long <code>Str</code> (type alias for <code>String</code>).</p>
 <pre class="language-julia"><code>dna = open(filePath) do file
     read(file, Str)
-end
-dna[1:75]</code></pre>
-<p>gagctccccg gatctgtaac gggaggtctc tctcgtgggt tgtgggaggt ccgaactggc\ncggtcccac</p>
+end</code></pre>
 <blockquote>
 <p>Note. For large files you should probably read it line by line with something like <code>for line in eachline(file) #do sth with line# end</code> or use a dedicated library.</p>
 </blockquote>
+<p>Let’s inspect the data by using</p>
+<pre class="language-julia"><code>dna[1:75] # sneak peak
+
+# you may also use getCounts defined/explained at
+# https://b-lukaszuk.github.io/RJ_BS_eng/statistics_prob_theor_practice.html
+# getCounts(split(dna, &quot;&quot;)) # listing all characters</code></pre>
+<p>gagctccccg gatctgtaac gggaggtctc tctcgtgggt tgtgggaggt ccgaactggc\ncggtcccac</p>
 <p>The nucleotide bases (<code>a</code>, <code>c</code>, <code>t</code>, <code>g</code>) are grouped by 10. Moreover, notice the <code>\n</code> character on the right. It is a <a href="https://en.wikipedia.org/wiki/Newline">newline</a> character that tells the computer to print the subsequent characters from the beginning of a new line. We need to splice sequence at positions 2424-2610 and 3397-3542 so let’s get rid of those extra characters to make the counting easier.</p>
 <pre class="language-julia"><code>dna = replace(dna, &quot; &quot; =&gt; &quot;&quot;, &quot;\n&quot; =&gt; &quot;&quot;)
 dna[1:75]</code></pre>

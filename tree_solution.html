@@ -190,9 +190,11 @@ Mousetrap.bind('l', click_next);
         newPath = joinpath(path, name)
         if isfile(newPath)
             println(newPad, name)
-        else
+        elseif isdir(newPath)
             println(newPad, name, &quot;/&quot;)
             printCatalogTree(newPath, newPad)
+        else
+            nothing # print only files or directories
         end
     end
     return nothing
@@ -200,14 +202,14 @@ end
 
 function printCatalogTree(path::Str)::Nothing
     if !isdir(path)
-        println(&quot;The path $path/ does not exist.&quot;)
+        println(&quot;$path/ doesn&#39;t exist or isn&#39;t a directory.&quot;)
         return nothing
     end
     println(path, &quot;/&quot;)
     printCatalogTree(path, &quot;&quot;)
     return nothing
 end</code></pre>
-<p>The function is rather simple. We walk through every entry (<code>for name</code>) in the examined directory (<code>path</code>). As we go <code>name</code> is converted to <code>newPath</code> which will be examined in a moment. If <code>newPath</code> is a file (<code>isfile</code>) we just print it, otherwise (<code>else</code>) it is a directory and we print it with <code>"/"</code> to make it stand out. Moreover, we go inside of it with <code>printCatalogTree</code> (recursive call) to print its contents. For every nesting of <code>printCatalogTree</code> we update the padding <code>newPad</code> by increasing the indentation with <code>* " "</code>.</p>
+<p>The function is rather simple. We walk through every entry (<code>for name</code>) in the examined directory (<code>path</code>). As we go <code>name</code> is converted to <code>newPath</code> which will be examined in a moment. If <code>newPath</code> is a file (<code>isfile</code>) we just print it, otherwise (<code>elseif</code>) if it is a directory we print it with <code>"/"</code> to make it stand out. Moreover, we go inside of it with <code>printCatalogTree</code> (recursive call) to print its contents. For every nesting of <code>printCatalogTree</code> we update the padding <code>newPad</code> by increasing the indentation with <code>* " "</code>.</p>
 <p>We conclude with another version of <code>printCatalogTree</code>. The method will make the function’s invocation slightly easier (it requires only one argument so the user does not have to think what the <code>pad</code> should be). Moreover, it handles the possibility that the <code>path</code> may not exist (<code>if !isdir(path)</code>). Additionally, it will add a header line for us (<code>println(path, "/")</code>) in order to display the root directory.</p>
 <p>Let’s see how it works (remember to create <code>catalog_x</code> with its contents first).</p>
 <pre><code>printCatalogTree(joinpath(homedir(), &quot;Desktop&quot;, &quot;catalog_x&quot;))</code></pre>
@@ -225,9 +227,11 @@ end</code></pre>
         newPath = joinpath(path, name)
         if isfile(newPath)
             println(newPad, name)
-        else
+        elseif isdir(newPath)
             println(newPad, name, &quot;/&quot;)
             printCatalogTree(newPath, pad * &quot;    |&quot;)
+        else
+            nothing # print only files or directories
         end
     end
     return nothing
@@ -235,7 +239,7 @@ end
 
 function printCatalogTree(path::Str)::Nothing
     if !isdir(path)
-        println(&quot;The path $path/ does not exist.&quot;)
+        println(&quot;$path/ doesn&#39;t exist or isn&#39;t a directory.&quot;)
         return nothing
     end
     println(path, &quot;/&quot;)
@@ -262,10 +266,12 @@ end</code></pre>
         if isfile(newPath)
             println(newPad, name)
             count[&quot;nFiles&quot;] += 1
-        else
+        elseif isdir(newPath)
             println(newPad, name, &quot;/&quot;)
             count[&quot;nDirs&quot;] += 1
             printCatalogTree!(newPath, pad * &quot;    |&quot;, count)
+        else
+            nothing # print only files or directories
         end
     end
     return nothing
@@ -273,7 +279,7 @@ end
 
 function printCatalogTree(path::Str)::Nothing
     if !isdir(path)
-        println(&quot;The path $path/ does not exist.&quot;)
+        println(&quot;$path/ doesn&#39;t exist or isn&#39;t a directory.&quot;)
         return nothing
     end
     println(path, &quot;/&quot;)
@@ -317,7 +323,7 @@ end</code></pre>
 <pre><code>/home/user_name/Desktop/catalog_zzz/
 
 0 directories, 0 files</code></pre>
-<p>OK, that’s it. Another tiny utility under our belts.</p>
+<p>OK, that’s it. Another tiny utility under our belts. It should work fine if the catalog is not too voluminous and not too deeply nested.</p>
 
 
 <div class="bottom-nav">

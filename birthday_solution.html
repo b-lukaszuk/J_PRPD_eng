@@ -221,7 +221,7 @@ end</code></pre>
 <pre class="language-julia"><code># isEventFn(Dict{Int, Int}) -&gt; Bool
 function getProbSuccess(nPeople::Int, isEventFn::Function,
                         nSimulations::Int=100_000)::Flt
-    @assert 5 &lt;= nPeople &lt;= 366 &quot;nPeople must be in range [5-365]&quot;
+    @assert 5 &lt;= nPeople &lt;= 365 &quot;nPeople must be in range [5-365]&quot;
     @assert 1e4 &lt;= nSimulations &lt;= 1e6 &quot;nSimulations not in range [1e4-1e6]&quot;
     successes::Vec{Bool} = Vec{Bool}(undef, nSimulations)
     for i in 1:nSimulations
@@ -242,13 +242,7 @@ probsMyBday = [getProbSuccess(n, anyMyBday) for n in peopleAtParty]</code></pre>
 <img src="./images/birthday.png" alt="Figure 2: Birthday paradox probabilities." />
 <figcaption aria-hidden="true">Figure 2: Birthday paradox probabilities.</figcaption>
 </figure>
-<p>So, with 23 people at a party the probability that any 2 of them have a birthday on the same day is roughly 50% or 0.5. The probability, that any person was born the same day that I have been born is around 8% or 0.08 for 30 people at a party. Actually, this last probability is fairly straightforward to calculate. For the reasons explained <a href="https://b-lukaszuk.github.io/RJ_BS_eng/statistics_intro_probability_properties.html">here</a> it is just <span class="math inline">\(\frac{1}{365}*{n\ people\ at\ party}\)</span> so our <a href="https://en.wikipedia.org/wiki/Mean_absolute_error">mean absolute error</a> is roughly equal to:</p>
-<pre class="language-julia"><code>import Statistics as St
-
-probsMyBdayTheor = (1/365) .* peopleAtParty
-(probsMyBday .- probsMyBdayTheor) .|&gt; abs |&gt; St.mean</code></pre>
-<p>0.0013415015806111702</p>
-<p>which isn’t all that bad.</p>
+<p>So, with 23 people at a party the probability that any 2 of them have a birthday on the same day is roughly 50% or 0.5. The probability, that any person was born the same day that I have been born is around 8% or 0.08 for 30 people at a party.</p>
 <p>As a mini-exercise you may tweak the code a little and estimate the probability that any 3 people at a party were born on the same day.</p>
 
 

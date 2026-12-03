@@ -331,6 +331,15 @@ end</code></pre>
 <p>Finally, crème de la crème, the simulation itself.</p>
 <pre class="language-julia"><code>const DELAY_SEC = 0.1
 
+function emptyContainer!(container::Matrix{Char})::Nothing
+    for c in 1:N_COLS, r in 1:N_ROWS
+        if isWithinContainer((r, c))
+            container[r, c] = &#39; &#39;
+        end
+    end
+    return nothing
+end
+
 function simulateBrownianMotions(nCycles::Int=N_CYCLES)::Nothing
     @assert 500 &lt;= nCycles &lt;= 1e5 &quot;nCycles must be in range [500, 1e5]&quot;
 
@@ -354,7 +363,7 @@ function simulateBrownianMotions(nCycles::Int=N_CYCLES)::Nothing
 
     return nothing
 end</code></pre>
-<p>Nothing special here, we just declare <code>container</code>/<code>molecules</code> and initialize them with the appropriate values. Then, <code>for</code> each cycle <code>1:nCycles</code> we <code>make1BrownianCycleShift</code>, remove the old molecule symbols from the <code>container</code> (<code>emptyContainer</code>), add the symbols of new, shifted molecules (<code>addMolecules2container</code>), pause for a moment (<code>sleep</code>) and redraw everything (<code>redrawDisplay</code>).</p>
+<p>Nothing special here, we just declare <code>container</code>/<code>molecules</code> and initialize them with the appropriate values. Then, <code>for</code> each cycle <code>1:nCycles</code> we <code>make1BrownianCycleShift</code>, remove the old molecule symbols from the <code>container</code> (<code>emptyContainer!</code>), add the symbols of new, shifted molecules (<code>addMolecules2container!</code>), pause for a moment (<code>sleep</code>) and redraw everything (<code>redrawDisplay</code>).</p>
 <p>All that’s left to do is to add the <code>main</code> function since the app is meant to be run from terminal.</p>
 <pre><code>const SECS_PER_MIN = 60
 const DURATION_SEC = DELAY_SEC * N_CYCLES

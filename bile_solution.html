@@ -219,6 +219,7 @@ Sym.symbolic_linear_solve(fraction * p * r3 ~ v, r3) # may take a moment</code><
 <p>So, instead of writing the formula as it is, we just named our variables <code>fraction</code>, <code>p</code>, <code>r3</code> and <code>v</code>. Anyway, according to <code>Sym.symbolic_linear_solve</code> <span class="math inline">\(r^3 = v / (\frac{4}{3} * \pi)\)</span>, which is actually the same as Equation <a href="#eq:sphere4">7</a> above [since e.g. 18 / 2 / 3 == 18 / (2 * 3)]. Ergo, we may be fairly certain we correctly solved Equation <a href="#eq:sphere4">7</a> and therefore Equation <a href="#eq:sphere5">8</a>.</p>
 <p>Once we confirmed the validity of the formula in Equation <a href="#eq:sphere5">8</a>, all that’s left to do is to translate it into Julia code.</p>
 <pre class="language-julia"><code>function getSphere(volume::Flt)::Sphere
+    @assert volume &gt; 0 &quot;volume must be &gt; 0&quot;
     # cbrt - fn that calculates cube root of a number
     radius::Flt = cbrt(volume / (4/3) / pi)
     return Sphere(radius)
