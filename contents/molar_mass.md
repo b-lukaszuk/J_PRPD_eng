@@ -393,14 +393,17 @@ end
 sc(s)
 ```
 
-Here, we used an all-lower-cased name, since eventually we would like to test
-the performance of our solvers and we don't want to override `getMolMassSimple`.
-Anyway, we proceed in a series of a few logical steps (notice the `.` symbols
-that indicate when a function is used on a vector). First we subtract atoms and
-their numbers (`atomsAndNumbers`). Then, we use them (`atomsAndNumbers`) to
-subtract atoms (`atoms`) and the number of their occurrences (`numbers`). Next,
-we calculate the masses of our atoms (`atomsMasses`), which we multiply (`.*`)
-by the numbers of their occurrences (`numbers`) and `sum` it all together.
+Notice, that Julia is a case sensitive programming language, so
+`getMolMassSimple` and `getmolmasssimple` are two different functions. Anyway,
+here (`getmolmasssimple`), we used an all-lower-cased name, since eventually we
+would like to test the performance of our solvers and we don't want to override
+`getMolMassSimple`. Anyway, we proceed in a series of a few logical steps
+(notice the `.` symbols that indicate when a function is used on a
+vector). First we subtract atoms and their numbers (`atomsAndNumbers`). Then, we
+use them (`atomsAndNumbers`) to subtract atoms (`atoms`) and the number of their
+occurrences (`numbers`). Next, we calculate the masses of our atoms
+(`atomsMasses`), which we multiply (`.*`) by the numbers of their occurrences
+(`numbers`) and `sum` it all together.
 
 Time for a test ride.
 
@@ -491,12 +494,13 @@ end
 sc(s)
 ```
 
-Our plan is to subtract the groups with parentheses (if any) from a `formula`
-and then to remove them from it (so that only simple part remains). The removal
-will be done wit the `replace(txt, to_find_in_txt_1 => to_replace_in_txt_1,
-to_find_in_txt_2 => to_replace_in_txt_2, ...)` syntax. Hence a pair creator
-(`getPair`) and the remover (`remAll` where `...` unpacks the vector of pairs
-produced by `map`).
+Again, remember that `getmolmass` is a different entity than `getMolMass`.
+Still, here (`getmolmass`) our plan is to subtract the groups with parentheses
+(if any) from a `formula` and then to remove them from it (so that only simple
+part remains). The removal will be done wit the `replace(txt, to_find_in_txt_1
+=> to_replace_in_txt_1, to_find_in_txt_2 => to_replace_in_txt_2, ...)`
+syntax. Hence a pair creator (`getPair`) and the remover (`remAll` where `...`
+unpacks the vector of pairs produced by `map`).
 
 Inside `getmolmass` we:
 

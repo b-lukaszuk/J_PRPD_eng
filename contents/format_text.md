@@ -307,7 +307,9 @@ in a `line` with `spaces` (regular and extra), which we `return`. And voila, all
 that's left to do is to justify every line
 
 ```
-function getJustifiedLines(txt::Str, targetLineLen::Int=MAX_LINE_LEN)::Vec{Str}
+function getJustifiedLines(txt::Str,
+	targetLineLen::Int=MAX_LINE_LEN)::Vec{Str}
+
     lines::Vec{Str} = getLines(txt, targetLineLen)
     len::Int = length(lines) # needed for last line detection
     result::Vec{Str} = fill("", len)
@@ -315,6 +317,7 @@ function getJustifiedLines(txt::Str, targetLineLen::Int=MAX_LINE_LEN)::Vec{Str}
         result[i] = justifyLine(line, i == len, targetLineLen)
     end
     return result
+
 end
 ```
 
