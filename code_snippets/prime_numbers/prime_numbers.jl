@@ -43,7 +43,7 @@ function getPrimesV2(upTo::Int)::Vec{Int}
     @assert upTo > 1 "upTo must be > 1"
     nums::Vec{Int} = 1:upTo |> collect
     isPrimeTests::Vec{Bool} = ones(Bool, upTo)
-    isPrimeTests[1] = false # first prime is: 2
+    isPrimeTests[1] = false # first prime is 2 at index 2
     for num in nums
         if isPrimeTests[num]
             # numMultiples - local variable visible only in for loop
