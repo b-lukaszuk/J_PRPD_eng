@@ -76,7 +76,7 @@ right to left) represents subsequent powers of two, i.e. ones ($2^0 = 1$), twos
 ($2^1 = 2$), fours ($2^2 = 4$), and eights ($2^3 = 8$). Once again we sum the
 digits to get our encoded number `1110` =
 $1*2^3 + 1*2^2 + 1*2^1 + 0*2^0$ = $1*8 + 1*4 + 1*2 + 0*1$ =
-`sum([1*8, 1*4, 1*2, 1*0])` = `jl sum([1*8, 1*4, 1*2, 1*0])`. Time to put that
+`sum([1*8, 1*4, 1*2, 0*1])` = `jl sum([1*8, 1*4, 1*2, 0*1])`. Time to put that
 knowledge to good use by writing our `dec2bin`.
 
 ```jl
